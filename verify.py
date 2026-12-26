@@ -125,7 +125,7 @@ def verify_recent_cases(source, page, language, filename):
         "cleartrace": ("49.083" if language == "pt" else "49,083", "26", "CSV"),
         "atlas-decision-lab": ("500", "77", "Monte Carlo", "NumPy"),
         "niskier-ai-hub": ("16/21", "36", "20", "FastAPI", "SQLite"),
-        "comentamed": ("188", "14", "Gemini / Groq", "ENAMED"),
+        "comentamed": (">D1</strong>", "14", "Gemini / Groq", "ENAMED"),
         "aegis": ("93", "108", ">0</strong>", "SHA-256"),
     }
     limits = {
