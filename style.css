@@ -105,6 +105,26 @@
 /* External-link arrows live in CSS so text extraction of contact data stays clean. */
 .email-link::after,.contact-links a::after,.credential-list a::after{content:"\00a0\2197"}
 
+/* New text-first cases share the existing print and responsive treatment. */
+.recent-cases-intro{padding:0 0 26px;margin:45px 0 16px;border-bottom:1px solid var(--line)}
+.recent-cases-intro .eyebrow{margin-bottom:12px}
+.recent-cases-intro h3{margin:0 0 10px;font-size:clamp(25px,3vw,36px);line-height:1.2;letter-spacing:-.6px;font-weight:500}
+.recent-cases-intro p{font-size:14px;line-height:1.7;color:var(--gray);max-width:760px;margin:0}
+.recent-cases-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.recent-cases-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--navy);border:1px solid #aec2d8;background:#fff;border-radius:5px}
+.recent-cases-nav a:hover{border-color:var(--blue);text-decoration:underline}
+.new-case{margin-bottom:26px}
+.new-case h3{font-size:clamp(35px,4.3vw,52px);overflow-wrap:anywhere;letter-spacing:-1.4px}
+.new-case .repolens-numbers strong{font-size:clamp(22px,3vw,30px);overflow-wrap:anywhere}
+.new-case .repolens-numbers span{overflow-wrap:anywhere}
+.cleartrace-spotlight{background:linear-gradient(125deg,#123c43 0%,#1b4d59 100%)}
+.atlas-decision-lab-spotlight{background:linear-gradient(125deg,#202c45 0%,#33476e 100%)}
+.niskier-ai-hub-spotlight{background:linear-gradient(125deg,#2a2447 0%,#4b416d 100%)}
+.comentamed-spotlight{background:linear-gradient(125deg,#0b374c 0%,#28546b 100%)}
+.aegis-spotlight{background:linear-gradient(125deg,#292e3a 0%,#404657 100%)}
+@media(max-width:480px){.recent-cases-nav{gap:8px}.recent-cases-nav a{font-size:12px}.new-case .repolens-numbers strong{font-size:22px}}
+@media(max-width:360px){.new-case .repolens-technical{padding:14px}.new-case .repolens-flow li{gap:9px;padding:10px}.new-case .repolens-numbers{grid-template-columns:1fr;gap:12px}.new-case .repolens-numbers>div{flex-direction:row;align-items:baseline;gap:10px}.new-case .repolens-numbers strong{min-width:74px}}
+
 /* Print / save-as-PDF: the dark spotlights use white text, which would vanish on
    unprinted backgrounds. Render them as plain black-on-white text instead. */
 @media print{
@@ -113,6 +133,7 @@
   .repolens-numbers{display:flex;gap:18px;flex-wrap:wrap}
   .repolens-technical{padding:8px 0;border:0}
   .repolens-spotlight h3{font-size:24px;letter-spacing:0;margin:8px 0}
-  .gorelay-shot{display:none}
+  .gorelay-shot,.recent-cases-nav{display:none}
+  .recent-cases-intro{margin:10px 0;padding:8px 0}
   .email-link::after,.contact-links a::after,.credential-list a::after{content:""}
 }

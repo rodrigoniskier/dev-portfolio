@@ -185,6 +185,36 @@ class PortfolioContractTests(unittest.TestCase):
         self.edit("style.css", lambda s: s.replace(".repolens-spotlight{display:block;background:#fff!important;", ".repolens-spotlight-x{display:block;"))
         self.reject()
 
+    def test_new_case_missing_in_english_is_rejected(self):
+        self.edit("en.html", lambda s: re.sub(
+            r'<section class="repolens-spotlight new-case cleartrace-spotlight".*?</section>', "", s, flags=re.S
+        ))
+        self.reject()
+
+    def test_new_case_external_preview_is_rejected(self):
+        self.edit("index.html", lambda s: s.replace(
+            '<h3 id="niskier-ai-hub-title">', '<a href="https://example.invalid/test">Try</a><h3 id="niskier-ai-hub-title">'
+        ))
+        self.reject()
+
+    def test_new_case_uncertain_windows_validation_is_rejected(self):
+        self.edit("en.html", lambda s: s.replace("Never executed on Windows", "Validated on Windows"))
+        self.reject()
+
+    def test_new_case_no_clickable_executable_is_enforced(self):
+        self.edit("en.html", lambda s: s.replace(
+            '<h3 id="aegis-title">', '<a href="file.exe">Download</a><h3 id="aegis-title">'
+        ))
+        self.reject()
+
+    def test_comentamed_non_medical_use_disclaimer_is_enforced(self):
+        self.edit("index.html", lambda s: s.replace("não substitui parecer médico", "recomenda condutas"))
+        self.reject()
+
+    def test_recent_case_navigation_is_enforced(self):
+        self.edit("index.html", lambda s: s.replace('<a href="#atlas-decision-lab">ATLAS Decision Lab</a>', ""))
+        self.reject()
+
 
 if __name__ == "__main__":
     unittest.main()
