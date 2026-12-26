@@ -1,0 +1,1713 @@
+[
+  {
+    "id": "gorelay",
+    "name": "GoRelay",
+    "stack": [
+      "Go",
+      "PostgreSQL",
+      "SQL",
+      "REST API",
+      "Docker",
+      "GitHub Actions",
+      "govulncheck"
+    ],
+    "links": [
+      {
+        "url": "https://github.com/rodrigoniskier/gorelay",
+        "pt": "Código-fonte público",
+        "en": "Public source"
+      },
+      {
+        "url": "https://github.com/rodrigoniskier/gorelay/tree/main/docs/adr",
+        "pt": "Decisões de arquitetura",
+        "en": "Architecture decisions"
+      },
+      {
+        "url": "https://github.com/rodrigoniskier/gorelay/blob/main/docs/benchmarks/RESULTS.md",
+        "pt": "Benchmarks e metodologia",
+        "en": "Benchmarks and methodology"
+      }
+    ],
+    "pt": {
+      "domain": "Backend / sistemas distribuídos",
+      "status": "Laboratório local · 2026",
+      "summary": "Entrega de eventos com idempotência, retentativas e recuperação de falhas.",
+      "problem": "Integrações HTTP podem perder ou duplicar eventos quando destinatários falham ou o worker é interrompido.",
+      "solution": "API HTTP registra cada evento de forma transacional; workers concorrentes limitados entregam a destinatários locais, com leases que expiram, retentativas com backoff e dead-letter.",
+      "architecture": [
+        [
+          "API e idempotência",
+          "Idempotency-Key distingue criação 201, repetição 200 e conflito 409."
+        ],
+        [
+          "PostgreSQL",
+          "Registro transacional; FOR UPDATE SKIP LOCKED e lease com token."
+        ],
+        [
+          "Workers",
+          "De 1 a 32 workers, confirmação protegida pelo token; backoff exponencial com jitter."
+        ],
+        [
+          "Painel",
+          "Histórico de tentativas, dead-letter, CI com PostgreSQL real e race detector."
+        ]
+      ],
+      "evidence": [
+        "92 funções de teste em Go; testes de integração com PostgreSQL real e recuperação controlada.",
+        "4 cenários sintéticos (200, 429, 503 e timeout) e 5 migrações SQL versionadas.",
+        "CI, decisões de arquitetura e benchmarks com metodologia e limitações publicados."
+      ],
+      "limits": "Laboratório em loopback, sem autenticação e sem implantação pública; não é um serviço de produção. Semântica at-least-once, com possíveis duplicatas; o consumidor deve deduplicar pelo ID estável. Não promete exactly-once, capacidade ou SLA; benchmarks exploratórios."
+    },
+    "en": {
+      "domain": "Backend / distributed systems",
+      "status": "Local laboratory · 2026",
+      "summary": "Event delivery with idempotency, retries and failure recovery.",
+      "problem": "HTTP integrations can lose or duplicate events when recipients fail or a worker is interrupted.",
+      "solution": "HTTP API persists each event transactionally; bounded concurrent workers deliver to local recipients with expiring leases, backoff retries and dead-letter retention.",
+      "architecture": [
+        [
+          "API and idempotency",
+          "Idempotency-Key distinguishes creation 201, identical replay 200 and conflict 409."
+        ],
+        [
+          "PostgreSQL",
+          "Transactional persistence; FOR UPDATE SKIP LOCKED and token-based lease."
+        ],
+        [
+          "Workers",
+          "1–32 workers, token-protected acknowledgement; exponential backoff with jitter."
+        ],
+        [
+          "Dashboard",
+          "Attempt history, dead-letter, CI with real PostgreSQL and race detector."
+        ]
+      ],
+      "evidence": [
+        "92 Go test functions; real PostgreSQL integration tests and controlled recovery.",
+        "4 synthetic scenarios (200, 429, 503 and timeout) and 5 versioned SQL migrations.",
+        "CI, architecture decisions and exploratory benchmarks with methodology and limitations published."
+      ],
+      "limits": "Loopback laboratory without authentication or public deployment; not a production service. At-least-once semantics, possible duplicates; consumers must deduplicate by stable delivery ID. No exactly-once, capacity or SLA claim; exploratory benchmarks."
+    },
+    "shot": {
+      "gallery": null,
+      "filename": "gorelay-dashboard.webp",
+      "width": 1363,
+      "height": 975,
+      "pt": {
+        "alt": "Painel local do GoRelay: eventos entregues, tentativas e laboratório de falhas (dados sintéticos)",
+        "caption": "Painel local do GoRelay · dados sintéticos · cenários 200, 429, 503 e timeout"
+      },
+      "en": {
+        "alt": "GoRelay local dashboard: delivered events, attempts and failure lab (synthetic data)",
+        "caption": "GoRelay local dashboard · synthetic data · 200, 429, 503 and timeout scenarios"
+      }
+    }
+  },
+  {
+    "id": "repolens",
+    "name": "RepoLens AI",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "RAG",
+      "ChromaDB",
+      "Git",
+      "Gemini API",
+      "Pytest",
+      "Docker",
+      "GitHub Actions"
+    ],
+    "links": [
+      {
+        "url": "https://github.com/rodrigoniskier/repolens-ai",
+        "pt": "Código-fonte público",
+        "en": "Public source"
+      },
+      {
+        "url": "https://github.com/rodrigoniskier/repolens-ai/tree/v0.2.0",
+        "pt": "Versão v0.2.0",
+        "en": "Version v0.2.0"
+      },
+      {
+        "url": "https://github.com/rodrigoniskier/repolens-ai/blob/v0.2.0/docs/reports/GEMINI_RAG_EVALUATION.md",
+        "pt": "Relatório RAG",
+        "en": "RAG evaluation report"
+      }
+    ],
+    "pt": {
+      "domain": "Backend / IA aplicada",
+      "status": "v0.2.0 · 2026",
+      "summary": "Pergunte ao código e receba respostas com fontes.",
+      "problem": "Equipes técnicas precisam localizar evidências em código e evitar respostas confiantes sem fontes.",
+      "solution": "Indexa repositórios públicos pequenos de Python/Markdown; busca trechos, cita arquivo, linhas e commit e pode abster-se se faltar evidência.",
+      "architecture": [
+        [
+          "Ingestão Git",
+          "Clone raso, limites, filtragem e fragmentação estrutural de código."
+        ],
+        [
+          "Recuperação",
+          "Embeddings locais e índice persistente ChromaDB."
+        ],
+        [
+          "Geração",
+          "Gemini opcional, abstenção por evidência insuficiente e fallback para recuperação."
+        ],
+        [
+          "Avaliação",
+          "Citações rastreáveis, replay, tokens, latência e testes."
+        ]
+      ],
+      "evidence": [
+        "86 casos de teste aprovados em Pytest; 2 versões entregues.",
+        "8 chamadas Gemini bem-sucedidas documentadas.",
+        "Relatório reproduzível da avaliação com Gemini 3.5 Flash-Lite e HashingEmbedder lexical."
+      ],
+      "limits": "Avaliação generativa usou HashingEmbedder lexical, não embeddings semânticos. A busca local pode usar embeddings, mas os resultados não comprovam precisão semântica geral. Projeto pessoal, código público; sem demo hospedada."
+    },
+    "en": {
+      "domain": "Backend / applied AI",
+      "status": "v0.2.0 · 2026",
+      "summary": "Ask the code and receive answers with sources.",
+      "problem": "Technical teams need to locate evidence in code and avoid confident answers without sources.",
+      "solution": "Indexes small public Python/Markdown repositories; retrieves excerpts, cites file, line range and commit, and may abstain when evidence is insufficient.",
+      "architecture": [
+        [
+          "Git ingestion",
+          "Shallow clone, limits, filtering and structural code chunking."
+        ],
+        [
+          "Retrieval",
+          "Local embeddings and a persistent ChromaDB index."
+        ],
+        [
+          "Generation",
+          "Optional Gemini, evidence-based abstention and retrieval-only fallback."
+        ],
+        [
+          "Evaluation",
+          "Traceable citations, replay, tokens, latency and tests."
+        ]
+      ],
+      "evidence": [
+        "86 passing Pytest cases; 2 delivered versions.",
+        "8 documented successful Gemini calls.",
+        "Reproducible evaluation report with Gemini 3.5 Flash-Lite and lexical HashingEmbedder."
+      ],
+      "limits": "The generative evaluation used lexical HashingEmbedder, not semantic embeddings. Local retrieval can use embeddings, but the results do not establish general semantic accuracy. Personal project with public code; no hosted demo."
+    },
+    "shot": null
+  },
+  {
+    "id": "orcaflow",
+    "name": "OrçaFlow — Rodrigo Niskier Lab",
+    "stack": [
+      "Python",
+      "Django 5.2",
+      "PostgreSQL 17",
+      "React",
+      "TypeScript",
+      "Vite",
+      "GitHub Actions"
+    ],
+    "links": [
+      {
+        "url": "https://orcaflow-demo.vercel.app/",
+        "pt": "Vitrine pública (simulada)",
+        "en": "Public showcase (simulated)"
+      }
+    ],
+    "pt": {
+      "domain": "Backend / operações",
+      "status": "MVP local + vitrine pública · 2026",
+      "summary": "Gestão de manutenção, do chamado ao próximo contato.",
+      "problem": "Chamados e propostas dispersos dificultam acompanhar orçamentos, prazos e próximos contatos.",
+      "solution": "MVP Django com clientes, equipamentos, solicitações, orçamentos e acompanhamento comercial. Uma vitrine React separada percorre oito etapas com dados fictícios.",
+      "architecture": [
+        [
+          "Cadastro relacional",
+          "Clientes, equipamentos e solicitações com relações e estados."
+        ],
+        [
+          "Cálculos monetários",
+          "Decimal/ROUND_HALF_UP por item e totais derivados."
+        ],
+        [
+          "Regras de negócio",
+          "Transações, integridade relacional e transições de status."
+        ],
+        [
+          "Vitrine",
+          "Tour React/TypeScript na Vercel, separado do backend local."
+        ]
+      ],
+      "evidence": [
+        "Testes automatizados de validação, permissões, regressões, persistência e migrações em PostgreSQL; 120 testes anteriores preservados (README do MVP).",
+        "Vitrine pública de oito etapas com cálculo inteiro e capturas reais; CI do projeto."
+      ],
+      "limits": "MVP Django/PostgreSQL 17 permanece local e privado, sem implantação operacional. A vitrine é uma simulação frontend com estado temporário, sem conexão ao backend. Propostas aprovadas não são receita."
+    },
+    "en": {
+      "domain": "Backend / operations",
+      "status": "Local MVP + public showcase · 2026",
+      "summary": "Maintenance management from request to next follow-up.",
+      "problem": "Scattered requests and quotes make budgets, deadlines and follow-ups hard to track.",
+      "solution": "Django MVP manages clients, equipment, requests, quotes and commercial follow-up. A separate React showcase walks through eight steps with fictional data.",
+      "architecture": [
+        [
+          "Relational records",
+          "Clients, equipment and requests with relationships and states."
+        ],
+        [
+          "Monetary calculations",
+          "Decimal/ROUND_HALF_UP per item and derived totals."
+        ],
+        [
+          "Business rules",
+          "Transactions, referential integrity and status transitions."
+        ],
+        [
+          "Showcase",
+          "React/TypeScript tour on Vercel, separate from local backend."
+        ]
+      ],
+      "evidence": [
+        "Automated input, permission, regression, persistence and PostgreSQL migration tests; 120 earlier tests preserved (MVP README).",
+        "Eight-step public showcase using integer calculations and actual captures; project CI."
+      ],
+      "limits": "Django/PostgreSQL 17 MVP remains local and private, with no operational deployment. The showcase is a frontend simulation with temporary state and no backend connection. Approved quotes are not revenue."
+    },
+    "shot": {
+      "gallery": "orcaflow",
+      "filename": "orcaflow-landing.webp",
+      "width": 1363,
+      "height": 936,
+      "pt": {
+        "alt": "OrçaFlow: apresentação real da vitrine pública, com jornada comercial simulada e dados fictícios",
+        "caption": "Captura real da vitrine pública · simulação com dados fictícios"
+      },
+      "en": {
+        "alt": "OrçaFlow: actual public showcase capture, showing a simulated commercial workflow with fictional data",
+        "caption": "Actual public showcase capture · Portuguese UI · fictional data"
+      }
+    }
+  },
+  {
+    "id": "cleartrace",
+    "name": "ClearTrace FinTech",
+    "stack": [
+      "JavaScript",
+      "Node.js",
+      "CSV",
+      "JSON"
+    ],
+    "links": [],
+    "pt": {
+      "domain": "FINTECH / DADOS",
+      "status": "v1.0 · 2026",
+      "summary": "Conciliação financeira e rastreabilidade de pagamentos internacionais.",
+      "problem": "Pagamentos internacionais chegam em documentos e movimentos dispersos; conciliar valores manualmente pode esconder divergências.",
+      "solution": "Laboratório offline para conciliar ordens, documentos e movimentos financeiros. A importação CSV preserva a procedência; valores monetários são tratados em unidades mínimas inteiras, com razões exatas e arredondamento explícito. A análise registra divergências e exporta evidências para revisão.",
+      "architecture": [
+        [
+          "Importação CSV",
+          "Mapeamento de colunas, limites e normalização de entradas"
+        ],
+        [
+          "Motor de conciliação",
+          "Correspondência de documentos e cálculos monetários determinísticos"
+        ],
+        [
+          "Análise de divergências",
+          "Alertas explicáveis, revisão manual e simulação de cenários"
+        ],
+        [
+          "Audit Pack",
+          "Exportação de relatório, planilhas e projeto JSON em ZIP local"
+        ]
+      ],
+      "evidence": [
+        "10.000 — ordens sintéticas no conjunto de validação",
+        "49.083 — linhas sintéticas",
+        "26 — testes automatizados do projeto"
+      ],
+      "limits": "Validação em Node com dados sintéticos; testes de interface simulam DOM e eventos. Faltam validação ponta a ponta em navegador real, avaliação em empresas e revisão independente. Não executa pagamentos nem certifica conformidade. Código e operação privados; sem demonstração pública."
+    },
+    "en": {
+      "domain": "FINTECH / DATA",
+      "status": "v1.0 · 2026",
+      "summary": "Payment reconciliation and traceability across international transactions.",
+      "problem": "International payment documents and financial movements are fragmented; manual reconciliation can hide discrepancies.",
+      "solution": "Offline laboratory for reconciling orders, documents and financial movements. CSV import preserves provenance; monetary amounts use integer minor units, exact ratios and explicit rounding. The analysis records discrepancies and exports evidence for review.",
+      "architecture": [
+        [
+          "CSV import",
+          "Column mapping, limits and input normalization"
+        ],
+        [
+          "Reconciliation engine",
+          "Document matching and deterministic monetary calculations"
+        ],
+        [
+          "Discrepancy analysis",
+          "Explainable alerts, manual review and scenario simulation"
+        ],
+        [
+          "Audit Pack",
+          "Local ZIP export of reports, spreadsheets and JSON project"
+        ]
+      ],
+      "evidence": [
+        "10,000 — synthetic orders in the validation dataset",
+        "49,083 — synthetic records",
+        "26 — automated project tests"
+      ],
+      "limits": "Validated in Node with synthetic data; UI tests simulate DOM and events. End-to-end real-browser testing, business evaluation and independent review are pending. It does not execute payments or certify compliance. Private source and operation; no public demo."
+    },
+    "shot": null
+  },
+  {
+    "id": "niskier-ai-hub",
+    "name": "Niskier AI Hub",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "SQLite",
+      "Apps Script",
+      "Cloudflare Workers",
+      "LLM APIs"
+    ],
+    "links": [],
+    "pt": {
+      "domain": "GENERATIVE AI / INTEGRAÇÕES",
+      "status": "Laboratório privado · 2026",
+      "summary": "Orquestrar alternativas de IA com limites, tratamento de falhas e rastreabilidade.",
+      "problem": "Comparar modelos e integrar documentos exige lidar com falhas, limites de uso e resultados difíceis de rastrear em ferramentas separadas.",
+      "solution": "Central experimental de pesquisa e geração. A edição local usa FastAPI, SQLite e motores de inferência em CPU; a edição web privada usa Apps Script e Cloudflare Workers, com tarefas, comparação de respostas e leitura de documentos. As duas edições têm armazenamento e capacidades distintos.",
+      "architecture": [
+        [
+          "Entrada e escopo",
+          "Perfil de tarefa, extração de texto e limites por projeto"
+        ],
+        [
+          "Roteamento",
+          "Adaptação a diferentes provedores, pausa e tratamento de erros"
+        ],
+        [
+          "Comparação e trilha",
+          "Respostas independentes, estado e medições internas de consumo"
+        ],
+        [
+          "Pesquisa bibliográfica",
+          "Consulta a PubMed, Europe PMC e Crossref, com conferência humana"
+        ]
+      ],
+      "evidence": [
+        "16/21 — rotas com resposta no ensaio de integração remoto",
+        "36 — testes Python registrados",
+        "20 — testes Node registrados"
+      ],
+      "limits": "Os ensaios de rotas confirmam transporte, não qualidade ou ranking de modelos. O painel não comprova faturamento em tempo real, não oferece agentes contínuos e não foi homologado para uso clínico. Conteúdo público somente na edição web; código e operação privados, sem endpoints divulgados."
+    },
+    "en": {
+      "domain": "GENERATIVE AI / INTEGRATIONS",
+      "status": "Private laboratory · 2026",
+      "summary": "Orchestrate AI alternatives with limits, error handling and traceability.",
+      "problem": "Comparing models and incorporating documents requires handling failures, usage limits and hard-to-trace responses across separate tools.",
+      "solution": "Experimental research and generation hub. The local edition uses FastAPI, SQLite and CPU inference engines; the private web edition uses Apps Script and Cloudflare Workers, with tasks, response comparison and document text extraction. The editions have distinct storage and capabilities.",
+      "architecture": [
+        [
+          "Input and scope",
+          "Task profile, text extraction and per-project limits"
+        ],
+        [
+          "Routing",
+          "Adaptation to providers, pauses and error handling"
+        ],
+        [
+          "Comparison and trace",
+          "Independent responses, status and internal usage metrics"
+        ],
+        [
+          "Bibliographic research",
+          "PubMed, Europe PMC and Crossref queries, with human checking"
+        ]
+      ],
+      "evidence": [
+        "16/21 — routes returning a response in the remote integration check",
+        "36 — recorded Python tests",
+        "20 — recorded Node tests"
+      ],
+      "limits": "Route checks confirm transport, not model quality or ranking. The dashboard does not verify real-time billing, offer continuous agents or validate clinical use. Public content only in the web edition; private source and operation, no endpoints disclosed."
+    },
+    "shot": null
+  },
+  {
+    "id": "rn-documentai",
+    "name": "RN DocumentAI",
+    "stack": [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "SQL",
+      "OpenAI API",
+      "DOCX",
+      "Cloudflare R2",
+      "Asaas",
+      "GitHub Actions"
+    ],
+    "links": [
+      {
+        "url": "https://github.com/rodrigoniskier/ai-documentos",
+        "pt": "Código-fonte público",
+        "en": "Public source"
+      }
+    ],
+    "pt": {
+      "domain": "Backend / automação documental",
+      "status": "Projeto de software · 2026",
+      "summary": "Geração estruturada de documentos acadêmicos em DOCX.",
+      "problem": "Planos de ensino exigem reunir fontes e dados estruturados e produzir documentos no formato institucional.",
+      "solution": "Aplicação Django reúne cadastro, fontes privadas e geração estruturada por IA, com histórico, créditos e download protegido.",
+      "architecture": [
+        [
+          "Dados e workflow",
+          "Cadastro relacional e validação, histórico de documentos."
+        ],
+        [
+          "Arquivos",
+          "Upload e download protegidos, abstração de armazenamento R2."
+        ],
+        [
+          "Geração",
+          "Integração OpenAI no servidor para produzir documentos DOCX."
+        ],
+        [
+          "Créditos",
+          "Webhooks autenticados e idempotentes, controle de créditos, CI."
+        ]
+      ],
+      "evidence": [
+        "61 funções de teste automatizadas documentadas no README; dois workflows de GitHub Actions.",
+        "CI do projeto com sucesso em 19/11/2026; verificações de migração e Django check documentadas."
+      ],
+      "limits": "Case de engenharia; não oferece ambiente operacional nem compra. Integrações comerciais, faturamento, chaves e dados institucionais não são testados aqui; não promete disponibilidade atual ou conformidade."
+    },
+    "en": {
+      "domain": "Backend / document automation",
+      "status": "Software project · 2026",
+      "summary": "Structured academic document generation in DOCX.",
+      "problem": "Teaching plans require combining institutional sources with structured data and generating formatted documents.",
+      "solution": "Django application combines records, private sources and structured AI generation with history, usage credits and protected downloads.",
+      "architecture": [
+        [
+          "Data and workflow",
+          "Relational records and validation, document history."
+        ],
+        [
+          "Files",
+          "Protected upload/download, R2 storage abstraction."
+        ],
+        [
+          "Generation",
+          "Server-side OpenAI integration produces DOCX."
+        ],
+        [
+          "Credits",
+          "Authenticated, idempotent webhooks, credit control and CI."
+        ]
+      ],
+      "evidence": [
+        "61 automated test functions documented in README; two GitHub Actions workflows.",
+        "Project CI succeeded on 19 Nov 2026; migration and Django check procedures documented."
+      ],
+      "limits": "Engineering case only; no operational environment or purchase is offered. Commercial integrations, billing, keys and institutional data are not tested here; no current availability or compliance claim."
+    },
+    "shot": null
+  },
+  {
+    "id": "mapd-casos",
+    "name": "MAPD Casos",
+    "stack": [
+      "Python",
+      "Django",
+      "Pydantic",
+      "SQLite",
+      "PostgreSQL",
+      "JavaScript",
+      "Gemini API",
+      "GitHub Actions"
+    ],
+    "links": [],
+    "pt": {
+      "domain": "Backend / IA e EdTech",
+      "status": "Piloto educacional · 2026",
+      "summary": "Simulação educacional com rotas determinísticas e assistidas por IA.",
+      "problem": "Estudantes precisam praticar decisões em casos simulados com feedback, continuidade e disponibilidade em ambiente de recursos limitados.",
+      "solution": "Plataforma Django com dois modos de estudo e estados separados; gateway de IA centralizado com retry, fallback e limitação de carga.",
+      "architecture": [
+        [
+          "Dados e regras",
+          "Casos simulados, decisões encadeadas e progresso por modalidade."
+        ],
+        [
+          "Gateway IA",
+          "Roteamento de modelos, validação Pydantic, idempotência e circuit breaker."
+        ],
+        [
+          "Resiliência",
+          "Fila, retry, reconexão, rate limiting e health checks."
+        ],
+        [
+          "Modo sem IA",
+          "Árvores com feedback e pontuação, sem chamadas a provedor."
+        ]
+      ],
+      "evidence": [
+        "59 testes Django e 4 jornadas Chromium aprovados na auditoria técnica de 25/12/2026; CI pós-merge aprovado.",
+        "80 casos no conjunto educacional documentado; árvores sem IA para subconjunto de casos."
+      ],
+      "limits": "Uso educacional, não substitui avaliação médica; resultados não demonstram eficácia clínica ou pedagógica. Piloto com recursos limitados não equivale a produção multiusuário plena. Código, endereço operacional e dados dos estudantes não são publicados."
+    },
+    "en": {
+      "domain": "Backend / AI and EdTech",
+      "status": "Educational pilot · 2026",
+      "summary": "Educational simulation with deterministic and AI-assisted pathways.",
+      "problem": "Students need simulated decisions with feedback, continuity and availability under constrained resources.",
+      "solution": "Django platform with two study modes and separate state; central AI gateway with retries, fallbacks and throttling.",
+      "architecture": [
+        [
+          "Data and rules",
+          "Simulated cases, linked decisions and progress per mode."
+        ],
+        [
+          "AI gateway",
+          "Model routing, Pydantic validation, idempotency and circuit breaker."
+        ],
+        [
+          "Resilience",
+          "Queue, retries, reconnection, rate limiting and health checks."
+        ],
+        [
+          "Non-AI mode",
+          "Decision trees with feedback and scoring, no provider calls."
+        ]
+      ],
+      "evidence": [
+        "59 Django tests and 4 Chromium journeys passed in the 25 Dec 2026 engineering review; post-merge CI succeeded.",
+        "80 documented educational cases; non-AI decision trees for a subset."
+      ],
+      "limits": "Educational use only, does not replace medical assessment; findings do not demonstrate clinical or learning effectiveness. A resource-constrained pilot is not full multi-user production. Source, operational address and student data are withheld."
+    },
+    "shot": null
+  },
+  {
+    "id": "comentamed",
+    "name": "ComentaMed (SimulaMed)",
+    "stack": [
+      "JavaScript ESM",
+      "Workers",
+      "SQLite / D1",
+      "Gemini API",
+      "Groq API",
+      "SQL"
+    ],
+    "links": [],
+    "pt": {
+      "domain": "EDTECH / EDUCAÇÃO MÉDICA",
+      "status": "Piloto educacional · 2026",
+      "summary": "Da prática com questões à revisão estruturada, com limites explícitos da IA.",
+      "problem": "A prática formativa precisa de feedback, rastreabilidade de fontes e tratamento de falhas de IA sem interromper a experiência de estudo.",
+      "solution": "Plataforma educacional de estudo formativo com banco de questões e geração assistida. O backend organiza solicitações em fila, aplica cotas, revisa saídas com fontes curadas e usa um banco identificado quando o fluxo de geração não se completa. Respostas recebem feedback e há opção de revisão de itens.",
+      "architecture": [
+        [
+          "Pedido de prática",
+          "Seleção de tema e nível, perfil pseudônimo e consentimento"
+        ],
+        [
+          "Fila persistente",
+          "Reservas atômicas, cotas, leases e processamento controlado"
+        ],
+        [
+          "Revisão + fallback",
+          "Catálogo de fontes, revisão automática, banco identificado e suspensão de itens"
+        ],
+        [
+          "Feedback e auditoria",
+          "Correção no servidor, feedback, exportação local e revisão docente"
+        ]
+      ],
+      "evidence": [
+        "D1 — persistência SQL e controle de cotas",
+        "2 — provedores integrados na arquitetura",
+        "14 — scripts de teste locais no pacote do projeto"
+      ],
+      "limits": "Projeto independente, não afiliado ao ENAMED. Testes técnicos locais usam provedores simulados. O conteúdo pode conter erros; exige avaliação humana, não substitui parecer médico e não valida aprendizagem, equivalência psicométrica ou conformidade jurídica. Os direitos e a privacidade permanecem em revisão. Código e ambiente operacionais privados para este case; sem link de acesso ou venda."
+    },
+    "en": {
+      "domain": "EDTECH / MEDICAL EDUCATION",
+      "status": "Educational pilot · 2026",
+      "summary": "From question practice to structured review, with explicit AI limitations.",
+      "problem": "Formative practice needs feedback, traceable sources and handling of AI failures without interrupting study.",
+      "solution": "Formative learning platform with a question bank and assisted generation. The backend queues requests, enforces quotas, reviews outputs against curated sources and uses a labeled bank when generation cannot complete. Responses receive feedback and items can be reviewed.",
+      "architecture": [
+        [
+          "Practice request",
+          "Topic and difficulty, pseudonymous profile and consent"
+        ],
+        [
+          "Persistent queue",
+          "Atomic reservations, quotas, leases and controlled processing"
+        ],
+        [
+          "Review + fallback",
+          "Source catalog, automatic review, labeled bank and item suspension"
+        ],
+        [
+          "Feedback and audit",
+          "Server-side scoring, feedback, local export and faculty review"
+        ]
+      ],
+      "evidence": [
+        "D1 — SQL persistence and quota control",
+        "2 — providers integrated in the architecture",
+        "14 — local test scripts in the project package"
+      ],
+      "limits": "Independent project, not affiliated with ENAMED. Local technical tests use simulated providers. Content may contain errors; requires human assessment, does not replace medical judgment and does not validate learning outcomes, psychometric equivalence or legal compliance. Rights and privacy remain under review. Source and operational environment are private for this case; no access or sales link."
+    },
+    "shot": null
+  },
+  {
+    "id": "exposibot",
+    "name": "ExposiBot",
+    "stack": [
+      "Python",
+      "Flask",
+      "SQLAlchemy",
+      "Pydantic",
+      "Gemini API",
+      "Groq API",
+      "python-docx",
+      "GitHub Actions"
+    ],
+    "links": [
+      {
+        "url": "https://github.com/rodrigoniskier/appsermao",
+        "pt": "Código-fonte público",
+        "en": "Public source"
+      }
+    ],
+    "pt": {
+      "domain": "Backend / IA e documentos",
+      "status": "Projeto pessoal · 2026",
+      "summary": "Workspace de pesquisa, estruturação e produção de conteúdo.",
+      "problem": "Notas, fontes, resultados de IA e estrutura final podem ficar dispersos entre ferramentas.",
+      "solution": "Aplicação Flask reúne pesquisa externa, validação de resultados, análise assistida, notas e exportação DOCX em um workspace.",
+      "architecture": [
+        [
+          "Persistência",
+          "Flask, SQLAlchemy, migrações e autenticação."
+        ],
+        [
+          "Pesquisa e IA",
+          "Provedores de pesquisa e geração, dados estruturados e validação Pydantic."
+        ],
+        [
+          "Conteúdo",
+          "Sanitização, rastreabilidade das fontes e organização de notas."
+        ],
+        [
+          "Documentos",
+          "Estrutura final e geração DOCX, rate limiting e testes."
+        ]
+      ],
+      "evidence": [
+        "README documenta testes automatizados e workflow GitHub Actions; CI com sucesso em 25/12/2026.",
+        "Validação de entradas, sanitização, limites de uso e migrações descritos no código público."
+      ],
+      "limits": "Pesquisa assistida não garante veracidade, pertinência ou direitos das fontes; requer revisão humana. Nenhuma implantação operacional divulgada nem alegação de uso em produção."
+    },
+    "en": {
+      "domain": "Backend / AI and documents",
+      "status": "Personal project · 2026",
+      "summary": "Workspace for research, outlining and content production.",
+      "problem": "Notes, sources, AI outputs and final structure may be scattered across tools.",
+      "solution": "Flask app brings external research, output validation, assisted analysis, notes and DOCX export into one workspace.",
+      "architecture": [
+        [
+          "Persistence",
+          "Flask, SQLAlchemy, migrations and authentication."
+        ],
+        [
+          "Research and AI",
+          "Research/generation providers, structured data and Pydantic validation."
+        ],
+        [
+          "Content",
+          "Sanitization, source traceability and note organization."
+        ],
+        [
+          "Documents",
+          "Final outline and DOCX generation, rate limiting and tests."
+        ]
+      ],
+      "evidence": [
+        "README documents automated tests and a GitHub Actions workflow; CI succeeded on 25 Dec 2026.",
+        "Input validation, sanitization, usage limits and migrations documented in public source."
+      ],
+      "limits": "Assisted research does not guarantee factual correctness, source relevance or usage rights; human review is required. No operational deployment disclosed or production-use claim."
+    },
+    "shot": null
+  },
+  {
+    "id": "aulapulse",
+    "name": "AulaPulse AI",
+    "stack": [
+      "React",
+      "Node.js",
+      "TypeScript",
+      "Google Forms",
+      "Google Sheets",
+      "Apps Script",
+      "Gemini API",
+      "Vercel Functions",
+      "GitHub Actions"
+    ],
+    "links": [
+      {
+        "url": "https://aulapulse-google-workspace.vercel.app/",
+        "pt": "Dashboard público",
+        "en": "Public dashboard"
+      }
+    ],
+    "pt": {
+      "domain": "IA aplicada / EdTech",
+      "status": "MVP integrado · 2026",
+      "summary": "Do feedback de uma aula à decisão pedagógica.",
+      "problem": "Avaliações dispersas em formulários e planilhas dificultam validar dados, agregar indicadores e preparar feedback.",
+      "solution": "Pipeline full-stack conecta Google Forms, Sheets e Apps Script a dashboard React/TypeScript e síntese pedagógica server-side, com modo demo sintético separado.",
+      "architecture": [
+        [
+          "Forms e Sheets",
+          "Coleta estruturada e consolidação."
+        ],
+        [
+          "Apps Script",
+          "Trigger, validação de entrada, controle de concorrência e deduplicação SHA-256."
+        ],
+        [
+          "Node.js",
+          "API REST/Vercel Functions para indicadores, com separação entre demo e acesso autenticado."
+        ],
+        [
+          "Gemini API",
+          "Síntese sob demanda e gráficos por módulo."
+        ]
+      ],
+      "evidence": [
+        "22 testes automatizados aprovados em CI, incluindo simulações de integrações externas.",
+        "Em 17/10/2026: acesso anônimo ao dashboard, uma submissão fictícia refletida nos indicadores e síntese Gemini em produção (verificação manual).",
+        "npm audit sem achados no ensaio documentado; não equivale a segurança garantida."
+      ],
+      "limits": "Desenvolvimento independente; código privado. Dados demo sintéticos, comentários livres e chaves não chegam ao navegador. As verificações manuais não demonstram eficácia pedagógica nem segurança absoluta."
+    },
+    "en": {
+      "domain": "Applied AI / EdTech",
+      "status": "Integrated MVP · 2026",
+      "summary": "From classroom feedback to a pedagogical decision.",
+      "problem": "Feedback fragmented across forms and spreadsheets makes validation, aggregation and synthesis hard.",
+      "solution": "Full-stack pipeline connects Google Forms, Sheets and Apps Script to a React/TypeScript dashboard and server-side synthesis, with a separate synthetic demo mode.",
+      "architecture": [
+        [
+          "Forms and Sheets",
+          "Structured collection and consolidation."
+        ],
+        [
+          "Apps Script",
+          "Trigger, input validation, concurrency control and SHA-256 deduplication."
+        ],
+        [
+          "Node.js",
+          "REST API/Vercel Functions for indicators, separating demo and authenticated access."
+        ],
+        [
+          "Gemini API",
+          "On-demand synthesis and module-level graphs."
+        ]
+      ],
+      "evidence": [
+        "22 passing automated CI tests, including simulated external integrations.",
+        "On 17 Oct 2026: anonymous dashboard access, one fictional submission reflected in indicators, and Gemini synthesis in production (manual check).",
+        "No npm audit findings in the documented check; this does not guarantee security."
+      ],
+      "limits": "Independent development; private source. Synthetic demo data, free-text feedback and keys do not reach the browser. Manual checks do not demonstrate educational effectiveness or absolute security."
+    },
+    "shot": null
+  },
+  {
+    "id": "atlas-decision-lab",
+    "name": "ATLAS Decision Lab",
+    "stack": [
+      "JavaScript",
+      "Node.js",
+      "Python",
+      "NumPy",
+      "Playwright",
+      "HTML"
+    ],
+    "links": [],
+    "pt": {
+      "domain": "ANALYTICS / DECISÕES",
+      "status": "v1.1 · 2026",
+      "summary": "Comparar alternativas quando critérios, riscos e cenários mudam.",
+      "problem": "Escolher entre alternativas fica difícil quando pesos, risco e probabilidades variam e as premissas não estão explícitas.",
+      "solution": "Aplicação portátil bilíngue, em um único HTML, para modelar decisões multicritério, combinar estimativas e probabilidades e observar mudanças de liderança. O motor explicita hipóteses e permite exportar e restaurar projetos.",
+      "architecture": [
+        [
+          "Modelagem",
+          "Alternativas, critérios, pesos, restrições e cenários"
+        ],
+        [
+          "Simulação de Monte Carlo",
+          "Estimativas, incerteza e probabilidades condicionais"
+        ],
+        [
+          "Sensibilidade",
+          "Variação de pesos, risco, valor da informação e limites"
+        ],
+        [
+          "Relatório local",
+          "Exportação JSON, relatório HTML e recuperação de versões"
+        ]
+      ],
+      "evidence": [
+        "20 — testes do motor e ferramentas aprovados",
+        "500 — projetos aleatórios confrontados com força bruta",
+        "77 — combinações responsivas verificadas"
+      ],
+      "limits": "Cinco casos sintéticos confrontados com uma implementação de referência em Python/NumPy. O ensaio offline em Chromium e os testes responsivos não são validação preditiva, piloto com usuários ou certificação de acessibilidade. As decisões dependem das hipóteses. Código privado; sem demonstração pública."
+    },
+    "en": {
+      "domain": "ANALYTICS / DECISIONS",
+      "status": "v1.1 · 2026",
+      "summary": "Compare alternatives as criteria, risks and scenarios change.",
+      "problem": "Choosing among alternatives is difficult when weights, risk and probabilities vary and assumptions are implicit.",
+      "solution": "Portable bilingual application in a single HTML file for modeling multicriteria decisions, combining estimates and probabilities and examining changes in leadership. The engine makes assumptions explicit and enables project export and recovery.",
+      "architecture": [
+        [
+          "Modeling",
+          "Alternatives, criteria, weights, constraints and scenarios"
+        ],
+        [
+          "Monte Carlo simulation",
+          "Estimates, uncertainty and conditional probabilities"
+        ],
+        [
+          "Sensitivity",
+          "Weight changes, risk, value of information and constraints"
+        ],
+        [
+          "Local reports",
+          "JSON export, HTML report and version recovery"
+        ]
+      ],
+      "evidence": [
+        "20 — engine and tooling tests passed",
+        "500 — random projects compared with brute force",
+        "77 — responsive combinations checked"
+      ],
+      "limits": "Five synthetic cases were compared with a Python/NumPy reference implementation. Offline Chromium and responsive tests are not predictive validation, a user pilot or accessibility certification. Results depend on assumptions. Private source; no public demo."
+    },
+    "shot": null
+  },
+  {
+    "id": "clinicaltrack",
+    "name": "ClinicalTrack",
+    "stack": [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "SQL",
+      "RBAC",
+      "Vercel",
+      "GitHub Actions"
+    ],
+    "links": [
+      {
+        "url": "https://rn-clinicaltrack-demo.vercel.app",
+        "pt": "Demo sintética",
+        "en": "Synthetic demo"
+      },
+      {
+        "url": "https://github.com/rodrigoniskier/ClinicalTrack",
+        "pt": "Código-fonte público",
+        "en": "Public source"
+      }
+    ],
+    "pt": {
+      "domain": "Backend / controle de acesso",
+      "status": "Demo pública sintética · 2026",
+      "summary": "Gestão de estágios, práticas e formação supervisionada.",
+      "problem": "Coordenação de estágios envolve períodos, locais, supervisores e avaliações; cada perfil precisa de dados autorizados.",
+      "solution": "Fluxo com painéis por papel, vínculos de supervisão, placements e avaliação formativa.",
+      "architecture": [
+        [
+          "Modelos relacionais",
+          "Trainees, supervisores, locais, períodos e avaliações."
+        ],
+        [
+          "Autorização",
+          "Permissões por papel e vínculo de supervisão."
+        ],
+        [
+          "Operação",
+          "Busca de placements, registro formativo e dashboard."
+        ],
+        [
+          "Demo isolada",
+          "Django em Vercel e PostgreSQL dedicado, dados fictícios."
+        ]
+      ],
+      "evidence": [
+        "5 funções de teste automatizadas documentadas; CI do projeto.",
+        "10 trainees, 4 supervisores, 20 placements e 40 avaliações sintéticas.",
+        "Fluxos de gravação/leitura conferidos no navegador em 25/09/2026."
+      ],
+      "limits": "Edição pública de portfólio, com banco sintético e acesso demonstrativo limitado. Não usar dados reais ou confidenciais; não é ambiente de produção."
+    },
+    "en": {
+      "domain": "Backend / access control",
+      "status": "Public synthetic demo · 2026",
+      "summary": "Supervised placements, practice and training management.",
+      "problem": "Placement coordination involves periods, locations, supervisors and evaluations; each role needs authorized data.",
+      "solution": "Role-based dashboards, supervision relationships, placements and formative assessment.",
+      "architecture": [
+        [
+          "Relational models",
+          "Trainees, supervisors, sites, periods and evaluations."
+        ],
+        [
+          "Authorization",
+          "Role and supervision-relationship permissions."
+        ],
+        [
+          "Workflow",
+          "Placement search, formative records and dashboard."
+        ],
+        [
+          "Isolated demo",
+          "Django on Vercel with a dedicated PostgreSQL database and fictional data."
+        ]
+      ],
+      "evidence": [
+        "5 documented automated test functions; project CI.",
+        "10 trainees, 4 supervisors, 20 placements and 40 synthetic evaluations.",
+        "Write/read workflows verified in browser on 25 Sep 2026."
+      ],
+      "limits": "Public portfolio edition with synthetic database and restricted demo access. Do not use real or confidential data; not a production environment."
+    },
+    "shot": {
+      "gallery": "clinicaltrack",
+      "filename": "clinicaltrack-dashboard.webp",
+      "width": 1348,
+      "height": 926,
+      "pt": {
+        "alt": "ClinicalTrack: acompanhamento da formação, com dados sintéticos",
+        "caption": "Captura da demonstração · dados sintéticos"
+      },
+      "en": {
+        "alt": "ClinicalTrack: training progress with synthetic data",
+        "caption": "Demo capture · synthetic data"
+      }
+    }
+  },
+  {
+    "id": "examforge",
+    "name": "ExamForge AI",
+    "stack": [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "SQL",
+      "Structured output",
+      "Vercel",
+      "GitHub Actions"
+    ],
+    "links": [
+      {
+        "url": "https://rn-examforge-demo.vercel.app",
+        "pt": "Demo sintética",
+        "en": "Synthetic demo"
+      },
+      {
+        "url": "https://github.com/rodrigoniskier/ExamForgeAI",
+        "pt": "Código-fonte público",
+        "en": "Public source"
+      }
+    ],
+    "pt": {
+      "domain": "Backend / IA e EdTech",
+      "status": "Demo pública sintética · 2026",
+      "summary": "Banco de questões e avaliações com apoio de IA.",
+      "problem": "Elaboração, revisão e montagem de avaliações exigem controle para que um item não validado não entre na prova.",
+      "solution": "Workflow com rascunho, revisão, edição e aprovação exclusivamente humana; montagem de itens aprovados e exportação LMS.",
+      "architecture": [
+        [
+          "Banco relacional",
+          "Itens-base, componentes e avaliações."
+        ],
+        [
+          "Rascunho e revisão",
+          "Saída estruturada; IA simulada na edição pública."
+        ],
+        [
+          "Aprovação",
+          "Edição humana, cópia segura e seleção de itens aprovados."
+        ],
+        [
+          "Distribuição",
+          "Gabarito e exportação Blackboard TXT."
+        ]
+      ],
+      "evidence": [
+        "10 funções de teste automatizadas documentadas; CI do projeto.",
+        "32 questões originais sintéticas, 4 componentes e 2 avaliações montadas.",
+        "Montagem, exportação e leitura/gravação conferidas no navegador em 25/09/2026."
+      ],
+      "limits": "Edição pública de portfólio, com banco sintético e acesso demonstrativo limitado. Não usar dados reais ou confidenciais; não é ambiente de produção. A geração e a revisão assistida são simuladas nesta edição; não valida acurácia ou qualidade das avaliações."
+    },
+    "en": {
+      "domain": "Backend / AI and EdTech",
+      "status": "Public synthetic demo · 2026",
+      "summary": "Question bank and AI-assisted assessment workflow.",
+      "problem": "Assessment authoring, review and assembly require controls so unapproved items never enter an exam.",
+      "solution": "Workflow for drafting, reviewing, editing and exclusively human approval; approved-item assembly and LMS export.",
+      "architecture": [
+        [
+          "Relational bank",
+          "Base items, components and assessments."
+        ],
+        [
+          "Drafting and review",
+          "Structured output; simulated AI in the public edition."
+        ],
+        [
+          "Approval",
+          "Human editing, safe copy and approved-item selection."
+        ],
+        [
+          "Distribution",
+          "Answer key and Blackboard TXT export."
+        ]
+      ],
+      "evidence": [
+        "10 documented automated test functions; project CI.",
+        "32 original synthetic questions, 4 components and 2 assembled assessments.",
+        "Assembly, export and write/read verified in browser on 25 Sep 2026."
+      ],
+      "limits": "Public portfolio edition with synthetic database and restricted demo access. Do not use real or confidential data; not a production environment. Assisted generation and review are simulated in this edition; it does not validate accuracy or assessment quality."
+    },
+    "shot": {
+      "gallery": "examforge",
+      "filename": "examforgeai-bank.webp",
+      "width": 1348,
+      "height": 926,
+      "pt": {
+        "alt": "ExamForge AI: banco de questões, com dados sintéticos",
+        "caption": "Captura da demonstração · dados sintéticos"
+      },
+      "en": {
+        "alt": "ExamForge AI: question bank with synthetic data",
+        "caption": "Demo capture · synthetic data"
+      }
+    }
+  },
+  {
+    "id": "serviceflow",
+    "name": "ServiceFlow",
+    "stack": [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "SQL",
+      "OpenPyXL",
+      "Vercel",
+      "GitHub Actions"
+    ],
+    "links": [
+      {
+        "url": "https://rn-serviceflow-demo.vercel.app",
+        "pt": "Demo sintética",
+        "en": "Synthetic demo"
+      },
+      {
+        "url": "https://github.com/rodrigoniskier/ServiceFlow",
+        "pt": "Código-fonte público",
+        "en": "Public source"
+      }
+    ],
+    "pt": {
+      "domain": "Backend / processos",
+      "status": "Demo pública sintética · 2026",
+      "summary": "Do atendimento operacional ao indicador gerencial.",
+      "problem": "Registros dispersos impedem medir quantidade, responsáveis, categorias e evolução dos atendimentos.",
+      "solution": "Registro e histórico estruturados, busca, filtros combinados, dashboard e exportação CSV/Excel respeitando filtros.",
+      "architecture": [
+        [
+          "Modelo relacional",
+          "Atendimentos, categorias, responsáveis e status."
+        ],
+        [
+          "Operação",
+          "Registro, consulta, histórico e filtros."
+        ],
+        [
+          "Analytics",
+          "Painel de indicadores, exportação OpenPyXL/CSV."
+        ],
+        [
+          "Demo isolada",
+          "PostgreSQL dedicado e aplicação Django na Vercel."
+        ]
+      ],
+      "evidence": [
+        "9 funções de teste automatizadas documentadas; CI do projeto.",
+        "56 atendimentos sintéticos, 7 categorias e 4 responsáveis.",
+        "Fluxos de gravação/leitura conferidos no navegador em 25/09/2026."
+      ],
+      "limits": "Edição pública de portfólio, com banco sintético e acesso demonstrativo limitado. Não usar dados reais ou confidenciais; não é ambiente de produção."
+    },
+    "en": {
+      "domain": "Backend / workflows",
+      "status": "Public synthetic demo · 2026",
+      "summary": "From operational requests to management indicators.",
+      "problem": "Fragmented records make it hard to measure volume, owners, categories and request progress.",
+      "solution": "Structured records and history, search, combined filters, dashboard and filter-aware CSV/Excel export.",
+      "architecture": [
+        [
+          "Relational model",
+          "Requests, categories, responsible users and status."
+        ],
+        [
+          "Operations",
+          "Entry, search, history and filters."
+        ],
+        [
+          "Analytics",
+          "Management indicators, OpenPyXL and CSV export."
+        ],
+        [
+          "Isolated demo",
+          "Dedicated PostgreSQL and Django app on Vercel."
+        ]
+      ],
+      "evidence": [
+        "9 documented automated test functions; project CI.",
+        "56 synthetic requests, 7 categories and 4 owners.",
+        "Write/read workflows verified in browser on 25 Sep 2026."
+      ],
+      "limits": "Public portfolio edition with synthetic database and restricted demo access. Do not use real or confidential data; not a production environment."
+    },
+    "shot": {
+      "gallery": "serviceflow",
+      "filename": "serviceflow-dashboard.webp",
+      "width": 1348,
+      "height": 926,
+      "pt": {
+        "alt": "ServiceFlow: painel de atendimento, com dados sintéticos",
+        "caption": "Captura da demonstração · dados sintéticos"
+      },
+      "en": {
+        "alt": "ServiceFlow: service dashboard with synthetic data",
+        "caption": "Demo capture · synthetic data"
+      }
+    }
+  },
+  {
+    "id": "teammural",
+    "name": "TeamMural",
+    "stack": [
+      "Python",
+      "Flask",
+      "PostgreSQL",
+      "SQLite",
+      "SQL",
+      "JavaScript",
+      "Vercel",
+      "GitHub Actions"
+    ],
+    "links": [
+      {
+        "url": "https://rn-teammural-demo.vercel.app",
+        "pt": "Demo sintética",
+        "en": "Synthetic demo"
+      },
+      {
+        "url": "https://github.com/rodrigoniskier/TeamMural",
+        "pt": "Código-fonte público",
+        "en": "Public source"
+      }
+    ],
+    "pt": {
+      "domain": "Backend / colaboração",
+      "status": "Demo pública sintética · 2026",
+      "summary": "Comunicação interna para pequenas equipes.",
+      "problem": "Equipes pequenas precisam de um canal interno com histórico, mensagens e acesso restrito por participação.",
+      "solution": "Mural geral, conversas individuais, mensagens e anexo demonstrativo com autenticação e autorização.",
+      "architecture": [
+        [
+          "Flask + SQL",
+          "Usuários, conversas e mensagens relacionadas."
+        ],
+        [
+          "Autorização",
+          "Acesso por participação na conversa."
+        ],
+        [
+          "Interface",
+          "Canal geral, histórico, mensagens individuais e responsividade."
+        ],
+        [
+          "Demo isolada",
+          "PostgreSQL dedicado; anexos demonstrativos e novos uploads bloqueados."
+        ]
+      ],
+      "evidence": [
+        "4 funções de teste automatizadas documentadas; CI do projeto.",
+        "7 membros, canal geral e 3 conversas individuais sintéticas.",
+        "Fluxos de gravação/leitura verificados no navegador em 25/09/2026."
+      ],
+      "limits": "Edição pública de portfólio, com banco sintético e acesso demonstrativo limitado. Não usar dados reais ou confidenciais; não é ambiente de produção."
+    },
+    "en": {
+      "domain": "Backend / collaboration",
+      "status": "Public synthetic demo · 2026",
+      "summary": "Internal communication for small teams.",
+      "problem": "Small teams need an internal channel with history, messages and participation-based access.",
+      "solution": "General channel, direct conversations, messages and demo attachment, with authentication and authorization.",
+      "architecture": [
+        [
+          "Flask + SQL",
+          "Related users, conversations and messages."
+        ],
+        [
+          "Authorization",
+          "Access by conversation participation."
+        ],
+        [
+          "Interface",
+          "General channel, history, direct messages and responsiveness."
+        ],
+        [
+          "Isolated demo",
+          "Dedicated PostgreSQL; demo attachment and blocked new uploads."
+        ]
+      ],
+      "evidence": [
+        "4 documented automated test functions; project CI.",
+        "7 members, general channel and 3 synthetic direct conversations.",
+        "Write/read verified in browser on 25 Sep 2026."
+      ],
+      "limits": "Public portfolio edition with synthetic database and restricted demo access. Do not use real or confidential data; not a production environment."
+    },
+    "shot": {
+      "gallery": "teammural",
+      "filename": "teammural-general.webp",
+      "width": 1363,
+      "height": 936,
+      "pt": {
+        "alt": "TeamMural: canal geral da equipe, com dados sintéticos",
+        "caption": "Captura da demonstração · dados sintéticos"
+      },
+      "en": {
+        "alt": "TeamMural: general team channel with synthetic data",
+        "caption": "Demo capture · synthetic data"
+      }
+    }
+  },
+  {
+    "id": "escalas-medicina",
+    "name": "Escalas de Estágio – Medicina",
+    "stack": [
+      "Google Sheets",
+      "Google Apps Script",
+      "Google Drive",
+      "JavaScript"
+    ],
+    "links": [],
+    "pt": {
+      "domain": "Automação / EdTech",
+      "status": "Workflow aplicado · 2026",
+      "summary": "Do preenchimento de escalas à visão da coordenação.",
+      "problem": "Organizar estágios exige unificar blocos e disponibilizar entradas e visões administrativas sem divulgar dados pessoais.",
+      "solution": "Planilha estruturada alimenta um web app com preenchimento, leitura, validação e painel de gestão.",
+      "architecture": [
+        [
+          "Sheets + Drive",
+          "Oito escalas e blocos importados."
+        ],
+        [
+          "Apps Script",
+          "Lógica de leitura e registro conectada à planilha."
+        ],
+        [
+          "Interface",
+          "Quatro telas instaladas; envio vazio bloqueado."
+        ],
+        [
+          "Gestão",
+          "Painel administrativo e quatro abas protegidas."
+        ]
+      ],
+      "evidence": [
+        "8 escalas carregadas; 1.532 blocos conferidos; 4 telas instaladas.",
+        "Senha inicial cadastrada pelo responsável em 19/10/2026; bloqueio de envio vazio verificado."
+      ],
+      "limits": "Testes completos de login e permissões administrativas ainda não foram confirmados. A planilha, o ambiente operacional, dados pessoais e o endereço não são publicados; sem demonstração pública."
+    },
+    "en": {
+      "domain": "Automation / EdTech",
+      "status": "Applied workflow · 2026",
+      "summary": "From schedule entry to the coordination view.",
+      "problem": "Organizing rotations requires consolidating schedule blocks and providing entry and management views without disclosing personal data.",
+      "solution": "Structured spreadsheet powers a web app for entry, reading, validation and management.",
+      "architecture": [
+        [
+          "Sheets + Drive",
+          "Eight schedules and imported blocks."
+        ],
+        [
+          "Apps Script",
+          "Reading and entry logic connected to the spreadsheet."
+        ],
+        [
+          "Interface",
+          "Four installed screens; empty submissions blocked."
+        ],
+        [
+          "Management",
+          "Administrative dashboard and four protected sheets."
+        ]
+      ],
+      "evidence": [
+        "8 schedules loaded; 1,532 blocks checked; 4 installed screens.",
+        "Initial password registered by the owner on 19 Oct 2026; empty-submission blocking verified."
+      ],
+      "limits": "Full administrative login and permission testing has not yet been confirmed. Spreadsheet, operational environment, personal data and address are withheld; no public demo."
+    },
+    "shot": null
+  },
+  {
+    "id": "consultamed",
+    "name": "ConsultaMed",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Supabase Auth",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "GitHub Actions"
+    ],
+    "links": [],
+    "pt": {
+      "domain": "Frontend / gestão de processos",
+      "status": "Projeto aplicado · 2026",
+      "summary": "Agenda multiperfil e organização de rotinas ambulatoriais.",
+      "problem": "Agendas operacionais exigem visões e permissões distintas para perfis de atendimento e gestão.",
+      "solution": "Aplicação React/TypeScript com cadastros, agenda, permissões e atualização em tempo real via Supabase.",
+      "architecture": [
+        [
+          "Frontend",
+          "Interface responsiva e painéis por papel."
+        ],
+        [
+          "Autenticação",
+          "Supabase Auth e fluxos de autorização."
+        ],
+        [
+          "Persistência",
+          "PostgreSQL/Supabase, relacionamentos e atualização da agenda."
+        ],
+        [
+          "Qualidade",
+          "Verificação de tipos, build e políticas de acesso no banco."
+        ]
+      ],
+      "evidence": [
+        "README documenta tsc --noEmit e build em CI.",
+        "Não há suíte automatizada documentada; roteiro de revisão de RLS incluído."
+      ],
+      "limits": "Interface não é fronteira de segurança; autorização adequada por Row Level Security deve ser validada antes de uso real. Código, ambiente operacional e registros pessoais foram mantidos privados; sem demo pública."
+    },
+    "en": {
+      "domain": "Frontend / workflow management",
+      "status": "Applied project · 2026",
+      "summary": "Multi-role scheduling and outpatient workflow organization.",
+      "problem": "Operational calendars need distinct views and permissions for service and management roles.",
+      "solution": "React/TypeScript app with records, calendar, permissions and real-time updates through Supabase.",
+      "architecture": [
+        [
+          "Frontend",
+          "Responsive interface and role-based dashboards."
+        ],
+        [
+          "Authentication",
+          "Supabase Auth and authorization workflows."
+        ],
+        [
+          "Persistence",
+          "PostgreSQL/Supabase, relationships and calendar updates."
+        ],
+        [
+          "Quality",
+          "Type checks, build pipeline and database access policies."
+        ]
+      ],
+      "evidence": [
+        "README documents tsc --noEmit and build in CI.",
+        "No documented automated suite; RLS review checklist included."
+      ],
+      "limits": "The interface is not a security boundary; appropriate Row Level Security must be validated before real use. Source, operational environment and personal records remain private; no public demo."
+    },
+    "shot": null
+  },
+  {
+    "id": "aegis",
+    "name": "AEGIS Windows Security",
+    "stack": [
+      "C",
+      "Windows API",
+      "WMI / WSC",
+      "SHA-256",
+      "ASan / UBSan"
+    ],
+    "links": [],
+    "pt": {
+      "domain": "SEGURANÇA DEFENSIVA",
+      "status": "v0.3.0 · Candidato bloqueado",
+      "summary": "Inspeção defensiva local e evidências de integridade de arquivos.",
+      "problem": "Indicadores de proteção e alterações de arquivos precisam ser organizados em evidências para análise humana, sem ações automáticas.",
+      "solution": "Protótipo em C para Windows x64, compilado em Linux, voltado à leitura de indicadores fornecidos pelo sistema, comparação de inventários de pastas e emissão de relatórios. A primeira tela é simulada. O design não exige serviço, driver ou telemetria.",
+      "architecture": [
+        [
+          "Indicadores locais",
+          "Leitura projetada de informações de proteção fornecidas pelo Windows"
+        ],
+        [
+          "Inventário de integridade",
+          "Comparação de arquivos por SHA-256 e indicação de cobertura parcial"
+        ],
+        [
+          "Análise e evidência",
+          "Identificar alterações para investigação humana, sem alegação de detecção garantida"
+        ],
+        [
+          "Relatório local",
+          "Registro de recomendações e lacunas, sem execução de ações externas"
+        ]
+      ],
+      "evidence": [
+        "93 — asserções de núcleo, com dados sintéticos",
+        "108 — ensaios da bancada de reauditoria aprovados",
+        "0 — execuções em Windows"
+      ],
+      "limits": "Nunca executado no Windows; sem assinatura digital. A reauditoria pós-correção foi do mesmo auditor, não independente. Testes usam substitutos em Linux; builds repetíveis e análise estática não liberam uso. Não é antivírus, não promete proteção e não deve ser usado em computador pessoal ou em produção. Código privado; nenhum executável ou demonstração é oferecido."
+    },
+    "en": {
+      "domain": "DEFENSIVE SECURITY",
+      "status": "v0.3.0 · Blocked candidate",
+      "summary": "Local defensive inspection and file integrity evidence.",
+      "problem": "Protection indicators and file changes need to be organized into evidence for human analysis without automatic actions.",
+      "solution": "C prototype for Windows x64, cross-compiled in Linux, intended to read system-provided indicators, compare folder inventories and issue reports. The first screen is simulated. The design requires no service, driver or telemetry.",
+      "architecture": [
+        [
+          "Local indicators",
+          "Intended reading of Windows-reported security indicators"
+        ],
+        [
+          "Integrity inventory",
+          "SHA-256 file comparison and reporting of partial coverage"
+        ],
+        [
+          "Analysis and evidence",
+          "Changes flagged for human investigation, no guaranteed detection"
+        ],
+        [
+          "Local reports",
+          "Recommendations and gaps, no external actions executed"
+        ]
+      ],
+      "evidence": [
+        "93 — core assertions using synthetic data",
+        "108 — re-audit bench checks passed",
+        "0 — runs on Windows"
+      ],
+      "limits": "Never executed on Windows; unsigned. The same auditor conducted the post-fix re-audit, not an independent reviewer. Tests use Linux substitutes; repeatable builds and static analysis do not clear it for use. It is not antivirus, makes no protection promise and must not be used on personal or production computers. Private source; no executable or demo offered."
+    },
+    "shot": null
+  },
+  {
+    "id": "voice-ppt",
+    "name": "Voice PPT",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "PDF.js",
+      "MediaPipe",
+      "Web Speech API"
+    ],
+    "links": [
+      {
+        "url": "https://github.com/rodrigoniskier/voice_ppt",
+        "pt": "Repositório público arquivado",
+        "en": "Archived public repository"
+      }
+    ],
+    "pt": {
+      "domain": "Frontend / interfaces multimodais",
+      "status": "Protótipo arquivado",
+      "summary": "Apresentações PDF controladas por voz, gestos ou teclado.",
+      "problem": "Durante aulas e apresentações, controlar slides pode interromper a movimentação do apresentador.",
+      "solution": "PDF.js renderiza o arquivo no navegador; entradas de voz, gestos e teclado convergem para uma função de navegação.",
+      "architecture": [
+        [
+          "Visualização",
+          "PDF.js e interface React/TypeScript."
+        ],
+        [
+          "Voz",
+          "Comandos via API de reconhecimento com correspondência de palavras e cooldown."
+        ],
+        [
+          "Gestos",
+          "MediaPipe, frames consecutivos, limiar de confiança e fallback GPU/CPU."
+        ],
+        [
+          "Fallback",
+          "Atalhos de teclado e limpeza dos recursos de câmera."
+        ]
+      ],
+      "evidence": [
+        "README documenta verificações de tipos e decisões de tratamento de ruído e acessos.",
+        "Repositório público arquivado; sem suíte de validação de desempenho ou acessibilidade independente confirmada."
+      ],
+      "limits": "Protótipo arquivado, não apresentado como aplicação em manutenção. Reconhecimento depende do navegador, dispositivo e permissões de microfone/câmera. Não há demo operacional divulgada."
+    },
+    "en": {
+      "domain": "Frontend / multimodal interfaces",
+      "status": "Archived prototype",
+      "summary": "PDF presentations controlled by voice, gestures or keyboard.",
+      "problem": "During lectures and presentations, slide controls can interrupt the presenter's movement.",
+      "solution": "PDF.js renders the file in the browser; voice, gesture and keyboard inputs converge on one navigation function.",
+      "architecture": [
+        [
+          "Viewer",
+          "PDF.js with React/TypeScript interface."
+        ],
+        [
+          "Voice",
+          "Browser recognition API with word matching and cooldown."
+        ],
+        [
+          "Gestures",
+          "MediaPipe, consecutive frames, confidence threshold and GPU/CPU fallback."
+        ],
+        [
+          "Fallback",
+          "Keyboard shortcuts and camera-resource cleanup."
+        ]
+      ],
+      "evidence": [
+        "README documents type checking and noise/permission handling design.",
+        "Public repository is archived; no confirmed independent performance or accessibility validation suite."
+      ],
+      "limits": "Archived prototype, not presented as a maintained application. Recognition depends on browser, device and microphone/camera permissions. No operational demo linked."
+    },
+    "shot": null
+  },
+  {
+    "id": "sola-scriptura",
+    "name": "Sola Scriptura",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "React Router",
+      "GitHub Actions",
+      "Vercel"
+    ],
+    "links": [
+      {
+        "url": "https://github.com/rodrigoniskier/curso-teologia",
+        "pt": "Código-fonte público",
+        "en": "Public source"
+      }
+    ],
+    "pt": {
+      "domain": "Frontend / arquitetura de conteúdo",
+      "status": "Portal educacional em desenvolvimento",
+      "summary": "Portal educacional com currículo, material de estudo e avaliação.",
+      "problem": "Um currículo extenso precisa de navegação, organização tipada e controle da integridade de referências e avaliações.",
+      "solution": "Aplicação React/TypeScript organiza disciplinas, unidades, referências e avaliações, com scripts para verificar consistência.",
+      "architecture": [
+        [
+          "Modelo de conteúdo",
+          "Tipos TypeScript para unidades, verbetes e fontes."
+        ],
+        [
+          "Navegação",
+          "React Router e interface responsiva."
+        ],
+        [
+          "Validação",
+          "Scripts para cobertura, integridade e fontes."
+        ],
+        [
+          "CI",
+          "Auditoria automatizada de conteúdo e build."
+        ]
+      ],
+      "evidence": [
+        "README registra 19 testes no código, scripts de validação e workflow de auditoria.",
+        "Catálogo curricular amplo documentado; quantidade de conteúdo não constitui métrica de complexidade de software."
+      ],
+      "limits": "Portal em evolução; verificações automáticas não significam validação de todas as fontes, conclusão curricular ou homologação acadêmica. Case de engenharia de conteúdo, não de endosso institucional."
+    },
+    "en": {
+      "domain": "Frontend / content architecture",
+      "status": "Educational portal in development",
+      "summary": "Educational portal with curriculum, study material and assessment.",
+      "problem": "An extensive curriculum needs navigation, typed organization and integrity checks for references and assessments.",
+      "solution": "React/TypeScript app organizes courses, units, references and assessments with consistency-checking scripts.",
+      "architecture": [
+        [
+          "Content model",
+          "TypeScript types for units, articles and sources."
+        ],
+        [
+          "Navigation",
+          "React Router and responsive interface."
+        ],
+        [
+          "Validation",
+          "Scripts for coverage, integrity and sources."
+        ],
+        [
+          "CI",
+          "Automated content audit and build."
+        ]
+      ],
+      "evidence": [
+        "README records 19 code tests, validation scripts and audit workflow.",
+        "Extensive curriculum catalog documented; content volume is not a software complexity metric."
+      ],
+      "limits": "Evolving portal; automated checks do not establish validation of all sources, curriculum completion or academic endorsement. Content engineering case, not institutional endorsement."
+    },
+    "shot": null
+  }
+]
