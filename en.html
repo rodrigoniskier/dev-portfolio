@@ -116,373 +116,853 @@
       </div>
     </section>
 
+    <!-- BEGIN STANDARDIZED CASE STUDIES -->
     <section class="selected section" id="projetos">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">SELECTED WORK</span>
-          <h2>Projects designed around real workflows.</h2>
-        </div>
-        <p>Products combining backend development, databases, responsive interfaces, automation and AI integration.</p>
+      <div class="portfolio-overview">
+        <span class="eyebrow">SOFTWARE ENGINEERING PORTFOLIO</span>
+        <h2>Projects and development evidence.</h2>
+        <p>All case studies use one structure and an editorial order combining demonstrated technical complexity and relevance to junior software development roles.</p>
+        <p class="portfolio-overview-note">These are personal or applied projects, not twenty professional contracts. Data, test settings and limitations are specified in each case. Private source and environments have no operational links.</p>
+        <nav class="portfolio-index" id="outros-projetos" aria-label="Index of all projects">
+            <a href="#gorelay"><span aria-hidden="true">01</span>GoRelay</a>
+            <a href="#repolens"><span aria-hidden="true">02</span>RepoLens AI</a>
+            <a href="#orcaflow"><span aria-hidden="true">03</span>OrçaFlow — Rodrigo Niskier Lab</a>
+            <a href="#cleartrace"><span aria-hidden="true">04</span>ClearTrace FinTech</a>
+            <a href="#niskier-ai-hub"><span aria-hidden="true">05</span>Niskier AI Hub</a>
+            <a href="#rn-documentai"><span aria-hidden="true">06</span>RN DocumentAI</a>
+            <a href="#mapd-casos"><span aria-hidden="true">07</span>MAPD Casos</a>
+            <a href="#comentamed"><span aria-hidden="true">08</span>ComentaMed (SimulaMed)</a>
+            <a href="#exposibot"><span aria-hidden="true">09</span>ExposiBot</a>
+            <a href="#aulapulse"><span aria-hidden="true">10</span>AulaPulse AI</a>
+            <a href="#atlas-decision-lab"><span aria-hidden="true">11</span>ATLAS Decision Lab</a>
+            <a href="#clinicaltrack"><span aria-hidden="true">12</span>ClinicalTrack</a>
+            <a href="#examforge"><span aria-hidden="true">13</span>ExamForge AI</a>
+            <a href="#serviceflow"><span aria-hidden="true">14</span>ServiceFlow</a>
+            <a href="#teammural"><span aria-hidden="true">15</span>TeamMural</a>
+            <a href="#escalas-medicina"><span aria-hidden="true">16</span>Escalas de Estágio – Medicina</a>
+            <a href="#consultamed"><span aria-hidden="true">17</span>ConsultaMed</a>
+            <a href="#aegis"><span aria-hidden="true">18</span>AEGIS Windows Security</a>
+            <a href="#voice-ppt"><span aria-hidden="true">19</span>Voice PPT</a>
+            <a href="#sola-scriptura"><span aria-hidden="true">20</span>Sola Scriptura</a>
+        </nav>
       </div>
-      <p class="preview-notice">Medical Rotations was published as a Google Apps Script web app; the initial administrator password has been registered; full admin access testing has not yet been confirmed. The private spreadsheet and app URL are not advertised here to protect personal data. AulaPulse AI is publicly deployed with its Google Workspace integration manually verified in production; a separate synthetic demo mode remains available. Other hosted demos use fictional data. GoRelay is a local engineering lab with public code and no hosted deployment. RepoLens AI offers public code and evaluation without a hosted demo; ExamForge AI generation/review are simulated.</p>
-      <section class="repolens-spotlight gorelay-spotlight" id="gorelay" aria-labelledby="gorelay-title">
-        <div class="repolens-copy">
-          <div class="repolens-topline"><span>PERSONAL PROJECT · BACKEND / DISTRIBUTED SYSTEMS</span><span>Go · PostgreSQL · 2026</span></div>
-          <h3 id="gorelay-title">Go<em>Relay.</em></h3>
-          <p class="repolens-subtitle">Event delivery with idempotency, retries and failure recovery.</p>
-          <p>An engineering lab in Go and PostgreSQL: an HTTP API accepts events and stores each one transactionally, then bounded concurrent workers deliver them to local recipients, with expiring leases, exponential-backoff retries and dead-letter retention.</p>
-          <div class="repolens-numbers" aria-label="Verifiable dimensions of GoRelay">
-            <div><strong>92</strong><span>Go test functions</span></div>
-            <div><strong>4</strong><span>simulated failure scenarios (200, 429, 503 and timeout)</span></div>
-            <div><strong>5</strong><span>versioned SQL migrations</span></div>
+      <article class="portfolio-case" id="gorelay" aria-labelledby="gorelay-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">01</span><span>Backend / distributed systems</span><span class="portfolio-case-status">Local laboratory · 2026</span></div>
+          <h3 id="gorelay-title">GoRelay</h3>
+          <p class="portfolio-case-summary">Event delivery with idempotency, retries and failure recovery.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>HTTP integrations can lose or duplicate events when recipients fail or a worker is interrupted.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>HTTP API persists each event transactionally; bounded concurrent workers deliver to local recipients with expiring leases, backoff retries and dead-letter retention.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>Go</li><li>PostgreSQL</li><li>SQL</li><li>REST API</li><li>Docker</li><li>GitHub Actions</li><li>govulncheck</li></ul></section>
           </div>
-          <div class="case-actions">
-            <a class="primary" href="https://github.com/rodrigoniskier/gorelay" target="_blank" rel="noopener noreferrer">Explore code on GitHub ↗</a>
-            <a class="text-link" href="https://github.com/rodrigoniskier/gorelay/tree/main/docs/adr" target="_blank" rel="noopener noreferrer">Architecture decisions ↗</a>
-            <a class="text-link" href="https://github.com/rodrigoniskier/gorelay/blob/main/docs/benchmarks/RESULTS.md" target="_blank" rel="noopener noreferrer">Benchmarks and methodology ↗</a>
-          </div>
-        </div>
-        <div class="repolens-technical">
-          <p class="repolens-diagram-title">EVENT DELIVERY FLOW</p>
-          <ol class="repolens-flow">
-            <li><span>01</span><div><strong>HTTP API + idempotency</strong><small>POST /v1/events with an Idempotency-Key: 201 on creation, 200 on an identical replay and 409 on a conflict</small></div></li>
-            <li><span>02</span><div><strong>Transactional PostgreSQL</strong><small>Event and key stored in one transaction; claims use FOR UPDATE SKIP LOCKED and a token-bearing lease</small></div></li>
-            <li><span>03</span><div><strong>Bounded concurrent workers</strong><small>1 to 32 workers; completion fenced by token and lease expiry; exponential backoff with jitter</small></div></li>
-            <li><span>04</span><div><strong>Dashboard and evidence</strong><small>Attempt history and retained dead-letter events; CI with a real PostgreSQL, the race detector and govulncheck</small></div></li>
-          </ol>
-          <div class="repolens-tags"><span>Go</span><span>PostgreSQL</span><span>SQL</span><span>REST API</span><span>Docker</span><span>Concurrency</span><span>Idempotency</span><span>Leases</span><span>Retry and dead-letter</span><span>GitHub Actions</span><span>govulncheck</span></div>
-          <p class="repolens-disclaimer"><strong>Scope and limits:</strong> a local loopback lab with no authentication and no public deployment; not a production service. Delivery is at-least-once: duplicates are possible and consumers must deduplicate on the stable delivery ID. There is no exactly-once, capacity or SLA claim; benchmarks are exploratory and published with their methodology and limitations. Personal project with public code.</p>
-        </div>
-        <figure class="gorelay-shot"><img src="screens/gorelay-dashboard.webp" alt="GoRelay local dashboard: delivered events, attempts and failure lab (synthetic data)" width="1363" height="975" loading="lazy" decoding="async"><figcaption>GoRelay local dashboard · synthetic data · 200, 429, 503 and timeout scenarios</figcaption></figure>
-      </section>
-      <div class="recent-cases-intro" aria-labelledby="recent-cases-title">
-        <div><span class="eyebrow">ENGINEERING CASE STUDIES · DECEMBER 2026</span><h3 id="recent-cases-title">New projects, documented with clear limits.</h3>
-          <p>Technical summaries use text and diagrams, not screenshots of private operational systems. They describe documented engineering work and its stated validation scope.</p></div>
-        <nav class="recent-cases-nav" aria-label="New case studies"><a href="#cleartrace">ClearTrace</a><a href="#atlas-decision-lab">ATLAS Decision Lab</a><a href="#niskier-ai-hub">Niskier AI Hub</a><a href="#comentamed">ComentaMed (SimulaMed)</a><a href="#aegis">AEGIS</a></nav>
-      </div>
-      <section class="repolens-spotlight new-case cleartrace-spotlight" id="cleartrace" aria-labelledby="cleartrace-title">
-        <div class="repolens-copy">
-          <div class="repolens-topline"><span>PERSONAL PROJECT · FINTECH / DATA</span><span>v1.0 · 2026</span></div>
-          <h3 id="cleartrace-title">ClearTrace <em>FinTech.</em></h3>
-          <p class="repolens-subtitle">Payment reconciliation and traceability across international transactions.</p>
-          <p>Offline laboratory for reconciling orders, documents and financial movements. CSV import preserves provenance; monetary amounts use integer minor units, exact ratios and explicit rounding. The analysis records discrepancies and exports evidence for review.</p>
-          <div class="repolens-numbers" aria-label="Documented validation figures">
-            <div><strong>10,000</strong><span>synthetic orders in the validation dataset</span></div>
-            <div><strong>49,083</strong><span>synthetic records</span></div>
-            <div><strong>26</strong><span>automated project tests</span></div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>API and idempotency</strong><span>Idempotency-Key distinguishes creation 201, identical replay 200 and conflict 409.</span></li>
+                <li><strong>PostgreSQL</strong><span>Transactional persistence; FOR UPDATE SKIP LOCKED and token-based lease.</span></li>
+                <li><strong>Workers</strong><span>1–32 workers, token-protected acknowledgement; exponential backoff with jitter.</span></li>
+                <li><strong>Dashboard</strong><span>Attempt history, dead-letter, CI with real PostgreSQL and race detector.</span></li>
+              </ol>
+            </section>
           </div>
         </div>
-        <div class="repolens-technical">
-          <p class="repolens-diagram-title">RECONCILIATION AND AUDIT PIPELINE</p>
-          <ol class="repolens-flow">
-            <li><span>01</span><div><strong>CSV import</strong><small>Column mapping, limits and input normalization</small></div></li>
-            <li><span>02</span><div><strong>Reconciliation engine</strong><small>Document matching and deterministic monetary calculations</small></div></li>
-            <li><span>03</span><div><strong>Discrepancy analysis</strong><small>Explainable alerts, manual review and scenario simulation</small></div></li>
-            <li><span>04</span><div><strong>Audit Pack</strong><small>Local ZIP export of reports, spreadsheets and JSON project</small></div></li>
-          </ol>
-          <div class="repolens-tags"><span>JavaScript</span><span>Node.js</span><span>CSV / JSON</span><span>Integer arithmetic</span><span>Automated tests</span><span>Offline processing</span></div>
-          <p class="repolens-disclaimer"><strong>Scope and limitations:</strong> Validated in Node with synthetic data; UI tests simulate DOM and events. End-to-end real-browser testing, business evaluation and independent review are pending. It does not execute payments or certify compliance. Private source and operation; no public demo.</p>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>92 Go test functions; real PostgreSQL integration tests and controlled recovery.</li>
+                <li>4 synthetic scenarios (200, 429, 503 and timeout) and 5 versioned SQL migrations.</li>
+                <li>CI, architecture decisions and exploratory benchmarks with methodology and limitations published.</li>
+            </ul>
+          </section>
+          <figure class="portfolio-shot">
+            <img src="screens/gorelay-dashboard.webp" width="1363" height="975" alt="GoRelay local dashboard: delivered events, attempts and failure lab (synthetic data)" loading="lazy" decoding="async">
+            <figcaption><strong>Existing screenshot:</strong> GoRelay local dashboard · synthetic data · 200, 429, 503 and timeout scenarios
+            </figcaption>
+          </figure>
         </div>
-      </section>
-      <section class="repolens-spotlight new-case atlas-decision-lab-spotlight" id="atlas-decision-lab" aria-labelledby="atlas-decision-lab-title">
-        <div class="repolens-copy">
-          <div class="repolens-topline"><span>PERSONAL PROJECT · ANALYTICS / DECISIONS</span><span>v1.1 · 2026</span></div>
-          <h3 id="atlas-decision-lab-title">ATLAS <em>Decision Lab.</em></h3>
-          <p class="repolens-subtitle">Compare alternatives as criteria, risks and scenarios change.</p>
-          <p>Portable bilingual application in a single HTML file for modeling multicriteria decisions, combining estimates and probabilities and examining changes in leadership. The engine makes assumptions explicit and enables project export and recovery.</p>
-          <div class="repolens-numbers" aria-label="Documented validation figures">
-            <div><strong>20</strong><span>engine and tooling tests passed</span></div>
-            <div><strong>500</strong><span>random projects compared with brute force</span></div>
-            <div><strong>77</strong><span>responsive combinations checked</span></div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Loopback laboratory without authentication or public deployment; not a production service. At-least-once semantics, possible duplicates; consumers must deduplicate by stable delivery ID. No exactly-once, capacity or SLA claim; exploratory benchmarks.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <a class="portfolio-evidence-link" href="https://github.com/rodrigoniskier/gorelay" target="_blank" rel="noopener noreferrer">Public source <span aria-hidden="true">↗</span></a>
+                <a class="portfolio-evidence-link" href="https://github.com/rodrigoniskier/gorelay/tree/main/docs/adr" target="_blank" rel="noopener noreferrer">Architecture decisions <span aria-hidden="true">↗</span></a>
+                <a class="portfolio-evidence-link" href="https://github.com/rodrigoniskier/gorelay/blob/main/docs/benchmarks/RESULTS.md" target="_blank" rel="noopener noreferrer">Benchmarks and methodology <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-        <div class="repolens-technical">
-          <p class="repolens-diagram-title">DECISION ANALYSIS ENGINE</p>
-          <ol class="repolens-flow">
-            <li><span>01</span><div><strong>Modeling</strong><small>Alternatives, criteria, weights, constraints and scenarios</small></div></li>
-            <li><span>02</span><div><strong>Monte Carlo simulation</strong><small>Estimates, uncertainty and conditional probabilities</small></div></li>
-            <li><span>03</span><div><strong>Sensitivity</strong><small>Weight changes, risk, value of information and constraints</small></div></li>
-            <li><span>04</span><div><strong>Local reports</strong><small>JSON export, HTML report and version recovery</small></div></li>
-          </ol>
-          <div class="repolens-tags"><span>JavaScript</span><span>Node.js</span><span>Python / NumPy</span><span>Monte Carlo</span><span>Playwright</span><span>Offline apps</span></div>
-          <p class="repolens-disclaimer"><strong>Scope and limitations:</strong> Five synthetic cases were compared with a Python/NumPy reference implementation. Offline Chromium and responsive tests are not predictive validation, a user pilot or accessibility certification. Results depend on assumptions. Private source; no public demo.</p>
-        </div>
-      </section>
-      <section class="repolens-spotlight new-case niskier-ai-hub-spotlight" id="niskier-ai-hub" aria-labelledby="niskier-ai-hub-title">
-        <div class="repolens-copy">
-          <div class="repolens-topline"><span>PERSONAL PROJECT · GENERATIVE AI / INTEGRATIONS</span><span>Private laboratory · 2026</span></div>
-          <h3 id="niskier-ai-hub-title">Niskier <em>AI Hub.</em></h3>
-          <p class="repolens-subtitle">Orchestrate AI alternatives with limits, error handling and traceability.</p>
-          <p>Experimental research and generation hub. The local edition uses FastAPI, SQLite and CPU inference engines; the private web edition uses Apps Script and Cloudflare Workers, with tasks, response comparison and document text extraction. The editions have distinct storage and capabilities.</p>
-          <div class="repolens-numbers" aria-label="Documented validation figures">
-            <div><strong>16/21</strong><span>routes returning a response in the remote integration check</span></div>
-            <div><strong>36</strong><span>recorded Python tests</span></div>
-            <div><strong>20</strong><span>recorded Node tests</span></div>
-          </div>
-        </div>
-        <div class="repolens-technical">
-          <p class="repolens-diagram-title">ORCHESTRATION AND RESPONSE FLOW</p>
-          <ol class="repolens-flow">
-            <li><span>01</span><div><strong>Input and scope</strong><small>Task profile, text extraction and per-project limits</small></div></li>
-            <li><span>02</span><div><strong>Routing</strong><small>Adaptation to providers, pauses and error handling</small></div></li>
-            <li><span>03</span><div><strong>Comparison and trace</strong><small>Independent responses, status and internal usage metrics</small></div></li>
-            <li><span>04</span><div><strong>Bibliographic research</strong><small>PubMed, Europe PMC and Crossref queries, with human checking</small></div></li>
-          </ol>
-          <div class="repolens-tags"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>Apps Script</span><span>Cloudflare Workers</span><span>LLM APIs</span><span>Orchestration</span><span>Quotas</span></div>
-          <p class="repolens-disclaimer"><strong>Scope and limitations:</strong> Route checks confirm transport, not model quality or ranking. The dashboard does not verify real-time billing, offer continuous agents or validate clinical use. Public content only in the web edition; private source and operation, no endpoints disclosed.</p>
-        </div>
-      </section>
-      <section class="repolens-spotlight new-case comentamed-spotlight" id="comentamed" aria-labelledby="comentamed-title">
-        <div class="repolens-copy">
-          <div class="repolens-topline"><span>PERSONAL PROJECT · EDTECH / MEDICAL EDUCATION</span><span>Educational pilot · 2026</span></div>
-          <h3 id="comentamed-title">ComentaMed <em>(SimulaMed).</em></h3>
-          <p class="repolens-subtitle">From question practice to structured review, with explicit AI limitations.</p>
-          <p>Formative learning platform with a question bank and assisted generation. The backend queues requests, enforces quotas, reviews outputs against curated sources and uses a labeled bank when generation cannot complete. Responses receive feedback and items can be reviewed.</p>
-          <div class="repolens-numbers" aria-label="Documented validation figures">
-            <div><strong>D1</strong><span>SQL persistence and quota control</span></div>
-            <div><strong>2</strong><span>providers integrated in the architecture</span></div>
-            <div><strong>14</strong><span>local test scripts in the project package</span></div>
-          </div>
-        </div>
-        <div class="repolens-technical">
-          <p class="repolens-diagram-title">GENERATION AND CONTROLLED REVIEW FLOW</p>
-          <ol class="repolens-flow">
-            <li><span>01</span><div><strong>Practice request</strong><small>Topic and difficulty, pseudonymous profile and consent</small></div></li>
-            <li><span>02</span><div><strong>Persistent queue</strong><small>Atomic reservations, quotas, leases and controlled processing</small></div></li>
-            <li><span>03</span><div><strong>Review + fallback</strong><small>Source catalog, automatic review, labeled bank and item suspension</small></div></li>
-            <li><span>04</span><div><strong>Feedback and audit</strong><small>Server-side scoring, feedback, local export and faculty review</small></div></li>
-          </ol>
-          <div class="repolens-tags"><span>JavaScript ESM</span><span>Workers</span><span>SQLite / D1</span><span>SQL migrations</span><span>Gemini / Groq</span><span>Mock-based tests</span><span>EdTech</span></div>
-          <p class="repolens-disclaimer"><strong>Scope and limitations:</strong> Independent project, not affiliated with ENAMED. Local technical tests use simulated providers. Content may contain errors; requires human assessment, does not replace medical judgment and does not validate learning outcomes, psychometric equivalence or legal compliance. Rights and privacy remain under review. Source and operational environment are private for this case; no access or sales link.</p>
-        </div>
-      </section>
-      <section class="repolens-spotlight new-case aegis-spotlight" id="aegis" aria-labelledby="aegis-title">
-        <div class="repolens-copy">
-          <div class="repolens-topline"><span>ENGINEERING PROTOTYPE · DEFENSIVE SECURITY</span><span>v0.3.0 · Blocked candidate</span></div>
-          <h3 id="aegis-title">AEGIS <em>Windows Security.</em></h3>
-          <p class="repolens-subtitle">Local defensive inspection and file integrity evidence.</p>
-          <p>C prototype for Windows x64, cross-compiled in Linux, intended to read system-provided indicators, compare folder inventories and issue reports. The first screen is simulated. The design requires no service, driver or telemetry.</p>
-          <div class="repolens-numbers" aria-label="Documented validation figures">
-            <div><strong>93</strong><span>core assertions using synthetic data</span></div>
-            <div><strong>108</strong><span>re-audit bench checks passed</span></div>
-            <div><strong>0</strong><span>runs on Windows</span></div>
-          </div>
-        </div>
-        <div class="repolens-technical">
-          <p class="repolens-diagram-title">CANDIDATE INSPECTION SCOPES</p>
-          <ol class="repolens-flow">
-            <li><span>01</span><div><strong>Local indicators</strong><small>Intended reading of Windows-reported security indicators</small></div></li>
-            <li><span>02</span><div><strong>Integrity inventory</strong><small>SHA-256 file comparison and reporting of partial coverage</small></div></li>
-            <li><span>03</span><div><strong>Analysis and evidence</strong><small>Changes flagged for human investigation, no guaranteed detection</small></div></li>
-            <li><span>04</span><div><strong>Local reports</strong><small>Recommendations and gaps, no external actions executed</small></div></li>
-          </ol>
-          <div class="repolens-tags"><span>C</span><span>Windows API</span><span>WMI / WSC</span><span>SHA-256</span><span>Cross-build</span><span>ASan / UBSan</span><span>Simulated tests</span></div>
-          <p class="repolens-disclaimer"><strong>Scope and limitations:</strong> Never executed on Windows; unsigned. The same auditor conducted the post-fix re-audit, not an independent reviewer. Tests use Linux substitutes; repeatable builds and static analysis do not clear it for use. It is not antivirus, makes no protection promise and must not be used on personal or production computers. Private source; no executable or demo offered.</p>
-        </div>
-      </section>
-      <section class="repolens-spotlight escalas-spotlight" id="escalas-medicina" aria-labelledby="escalas-medicina-title">
-        <div class="repolens-copy">
-          <div class="repolens-topline"><span>APPLIED PROJECT · EDTECH / MEDICAL EDUCATION</span><span>Published web app · 2026</span></div>
-          <h3 id="escalas-medicina-title">Medical <em>Rotations.</em></h3>
-          <p class="repolens-subtitle">From placement scheduling to an academic coordination overview.</p>
-          <p>A medical internship scheduling system built with Google Sheets and Google Apps Script. A structured spreadsheet backs a web application for completing eight rotation schedules, with a coordination dashboard.</p>
-          <div class="repolens-numbers" aria-label="Verified internship scheduling system scope">
-            <div><strong>8</strong><span>configured and loaded schedules</span></div>
-            <div><strong>1,532</strong><span>verified scheduling slots</span></div>
-            <div><strong>4</strong><span>web application screens installed</span></div>
-          </div>
-        </div>
-        <div class="repolens-technical">
-          <p class="repolens-diagram-title">SCHEDULING AND COORDINATION WORKFLOW</p>
-          <ol class="repolens-flow">
-            <li><span>01</span><div><strong>Google Sheets + Drive</strong><small>Eight schedules in a spreadsheet, with 1,532 imported and verified slots</small></div></li>
-            <li><span>02</span><div><strong>Google Apps Script</strong><small>Spreadsheet-connected web application with read and write logic</small></div></li>
-            <li><span>03</span><div><strong>Input and validation</strong><small>Four installed screens; student fields and empty-submission blocking manually checked</small></div></li>
-            <li><span>04</span><div><strong>Coordination dashboard</strong><small>Administrative view, four protected tabs and initial admin password registered</small></div></li>
-          </ol>
-          <div class="repolens-tags"><span>Google Sheets</span><span>Google Apps Script</span><span>Google Drive</span><span>JavaScript</span><span>Web App</span><span>Academic automation</span><span>Input validation</span><span>Admin workflow</span></div>
-          <p class="repolens-disclaimer"><strong>Status reported on 19 Oct 2026:</strong> the web app was published, eight schedules loaded, empty submissions were blocked, and the initial administrator password was registered by the owner. End-to-end authentication and authorization testing have not yet been confirmed. The spreadsheet and personal data are not published in this portfolio; the application URL is deliberately withheld.</p>
-        </div>
-      </section>
-      <section class="repolens-spotlight aulapulse-spotlight" id="aulapulse" aria-labelledby="aulapulse-title">
-        <div class="repolens-copy">
-          <div class="repolens-topline"><span>PERSONAL PROJECT · GOOGLE WORKSPACE / EDTECH</span><span>Live MVP · 2026</span></div>
-          <h3 id="aulapulse-title">AulaPulse <em>AI.</em></h3>
-          <p class="repolens-subtitle">From classroom feedback to pedagogical insight.</p>
-          <p>A full-stack application connecting anonymous Google Forms evaluations with automated consolidation in Sheets and Apps Script, module-level indicators and Gemini API-powered pedagogical summaries. A real integration between Google tools and a public dashboard.</p>
-          <div class="repolens-numbers" aria-label="AulaPulse results">
-            <div><strong>22</strong><span>passing automated tests</span></div>
-            <div><strong>0</strong><span>npm audit vulnerabilities</span></div>
-            <div><strong>LIVE</strong><span>production integration verified</span></div>
-          </div>
-          <div class="case-actions">
-            <a class="primary" href="https://aulapulse-google-workspace.vercel.app/" target="_blank" rel="noopener noreferrer">Open live application ↗</a>
-          </div>
-        </div>
-        <div class="repolens-technical">
-          <p class="repolens-diagram-title">ACADEMIC FEEDBACK PIPELINE</p>
-          <ol class="repolens-flow">
-            <li><span>01</span><div><strong>Google Forms + Sheets</strong><small>Structured feedback collection and storage</small></div></li>
-            <li><span>02</span><div><strong>Apps Script + triggers</strong><small>Event-driven automation, validation and SHA-256 deduplication</small></div></li>
-            <li><span>03</span><div><strong>Node.js + Vercel Functions</strong><small>Server-side REST API separating demo and live data</small></div></li>
-            <li><span>04</span><div><strong>Gemini API + dashboard</strong><small>Pedagogical synthesis and module-level analytics</small></div></li>
-          </ol>
-          <div class="repolens-tags"><span>Google Forms</span><span>Google Sheets</span><span>Google Apps Script</span><span>Triggers</span><span>SHA-256</span><span>Node.js</span><span>TypeScript</span><span>Gemini API</span><span>Vercel Functions</span><span>GitHub Actions</span></div>
-          <p class="repolens-disclaimer"><strong>Manual production checks:</strong> unauthenticated browser access, a fictional form response reflected in the dashboard indicators, and successful Gemini API synthesis. The 22 automated tests are separate checks. Personal project; source repository is private.</p>
-        </div>
-      </section>
-      <section class="repolens-spotlight" id="repolens" aria-labelledby="repolens-title">
-        <div class="repolens-copy">
-          <div class="repolens-topline"><span>PERSONAL PROJECT · GENERATIVE AI / LLMOPS</span><span>v0.2.0 · 2026</span></div>
-          <h3 id="repolens-title">RepoLens <em>AI.</em></h3>
-          <p class="repolens-subtitle">Ask your code. Get answers with sources.</p>
-          <p>An experimental repository intelligence platform that indexes source code and combines evidence retrieval, ChromaDB and the Gemini API to answer questions with traceable code citations.</p>
-          <div class="repolens-numbers" aria-label="Project results">
-            <div><strong>86</strong><span>passing tests</span></div>
-            <div><strong>2</strong><span>versions released</span></div>
-            <div><strong>8</strong><span>successful Gemini calls</span></div>
-          </div>
-          <div class="case-actions">
-            <a class="primary" href="https://github.com/rodrigoniskier/repolens-ai" target="_blank" rel="noopener noreferrer">Explore source code ↗</a>
-            <a class="text-link" href="https://github.com/rodrigoniskier/repolens-ai/tree/v0.2.0" target="_blank" rel="noopener noreferrer">Version v0.2.0 ↗</a>
-            <a class="text-link" href="https://github.com/rodrigoniskier/repolens-ai/blob/v0.2.0/docs/reports/GEMINI_RAG_EVALUATION.md" target="_blank" rel="noopener noreferrer">RAG evaluation ↗</a>
-          </div>
-        </div>
-        <div class="repolens-technical">
-          <p class="repolens-diagram-title">REPOSITORY INTELLIGENCE PIPELINE</p>
-          <ol class="repolens-flow">
-            <li><span>01</span><div><strong>Git repository</strong><small>Code ingestion, parsing and chunking</small></div></li>
-            <li><span>02</span><div><strong>Embeddings + ChromaDB</strong><small>Evidence indexing and retrieval</small></div></li>
-            <li><span>03</span><div><strong>Gemini API</strong><small>Real LLM generation grounded in evidence</small></div></li>
-            <li><span>04</span><div><strong>LLMOps and evaluation</strong><small>Citations, replay, tokens, latency and tests</small></div></li>
-          </ol>
-          <div class="repolens-tags"><span>Python</span><span>FastAPI</span><span>RAG</span><span>ChromaDB</span><span>Gemini API</span><span>Pytest</span><span>Docker</span><span>GitHub Actions</span></div>
-          <p class="repolens-disclaimer">Initial live evaluation used <strong>Gemini 3.5 Flash-Lite</strong> with a <strong>lexical HashingEmbedder</strong> (not semantic embeddings). Reproducible metrics do not demonstrate semantic accuracy. Personal project with public code; no hosted demo is available.</p>
-        </div>
-      </section>
-
-
-      <article class="case" id="orcaflow">
-        <div class="case-number">01 <span>DIGITAL PRODUCT</span></div>
-        <div class="case-layout">
-          <div class="case-copy">
-            <h3>OrçaFlow — <br>Rodrigo Niskier Lab</h3>
-            <p class="case-tag">Maintenance management, from service request to follow-up</p>
-            <p>Client → equipment → service request → quote → follow-up. An eight-step tour connects selection, services and materials, status transitions, deadlines and management indicators.</p>
-            <div class="problem"><span>THE PROBLEM</span><p>Keep scattered service requests and quotes moving forward, separating quote preparation delays from commercial follow-up delays.</p></div>
-            <p>The public showcase is a React/TypeScript simulation with fictional data and temporary browser state, with no backend connection. The Django/Python MVP with PostgreSQL 17 remains local and private, without an operational deployment.</p>
-            <p>Engineering: per-item Decimal/ROUND_HALF_UP rounding, transactions and relational integrity in the backend; exact integer arithmetic in the tour. Automated tests and GitHub Actions check regressions; Vercel delivers the static frontend. Approved quotes are not revenue.</p>
-            <ul class="skills"><li>Financial precision</li><li>State transitions</li><li>Tests and CI/CD</li></ul>
-            <div class="tags"><span>Python</span><span>Django 5.2</span><span>PostgreSQL 17</span><span>React</span><span>TypeScript</span><span>Vite</span><span>GitHub Actions</span></div>
-            <div class="case-actions">
-              <a class="primary" href="https://orcaflow-demo.vercel.app/" target="_blank" rel="noopener noreferrer">Explore demo ↗</a>
-              <button class="text-link open-gallery" data-project="orcaflow" aria-label="View OrçaFlow screens">Screens</button>
-            </div>
-          </div>
-          <div class="screen-shell">
-            <div class="screen-chrome"><span>OrçaFlow</span><span>Maintenance workflow</span></div>
-            <div class="screen-window"><img src="screens/orcaflow-landing.webp" alt="OrçaFlow: actual public showcase capture, showing a simulated commercial workflow with fictional data" width="1363" height="936" loading="lazy" decoding="async"></div>
-            <div class="screen-caption">Actual public showcase capture · Portuguese UI · fictional data</div>
-          </div>
-        </div>
+        </section>
       </article>
-
-      <article class="case" id="examforge">
-        <div class="case-number">02 <span>DIGITAL PRODUCT</span></div>
-        <div class="case-layout">
-          <div class="case-copy">
-            <h3>ExamForge AI</h3>
-            <p class="case-tag">AI-assisted question bank and assessment workflow</p>
-            <p>From item authoring to test assembly, with human review, competency organization and LMS export.</p>
-            <div class="problem"><span>THE PROBLEM</span><p>Reduce fragmentation across assessment authoring, review, approval and distribution.</p></div>
-            <ul class="skills"><li>Structured output</li><li>Human-in-the-loop</li><li>LMS export</li></ul>
-            <div class="tags"><span>Django</span><span>Python</span><span>PostgreSQL</span><span>AI simulated in demo</span></div>
-            <div class="case-actions">
-              <a class="primary" href="https://rn-examforge-demo.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
-              <button class="text-link open-gallery" data-project="examforge" aria-label="View ExamForge AI screens">Screens</button>
-              <a class="text-link" href="https://github.com/rodrigoniskier/ExamForgeAI" target="_blank" rel="noopener">View code ↗</a>
-            </div>
+      <article class="portfolio-case" id="repolens" aria-labelledby="repolens-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">02</span><span>Backend / applied AI</span><span class="portfolio-case-status">v0.2.0 · 2026</span></div>
+          <h3 id="repolens-title">RepoLens AI</h3>
+          <p class="portfolio-case-summary">Ask the code and receive answers with sources.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>Technical teams need to locate evidence in code and avoid confident answers without sources.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>Indexes small public Python/Markdown repositories; retrieves excerpts, cites file, line range and commit, and may abstain when evidence is insufficient.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>Python</li><li>FastAPI</li><li>RAG</li><li>ChromaDB</li><li>Git</li><li>Gemini API</li><li>Pytest</li><li>Docker</li><li>GitHub Actions</li></ul></section>
           </div>
-          <div class="screen-shell">
-            <div class="screen-chrome"><span>ExamForge AI</span><span>Question bank</span></div>
-            <div class="screen-window"><img src="screens/examforgeai-bank.webp" alt="ExamForge AI: question bank with synthetic data" width="1348" height="926" loading="lazy" decoding="async"></div>
-            <div class="screen-caption">Demo capture · synthetic data</div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Git ingestion</strong><span>Shallow clone, limits, filtering and structural code chunking.</span></li>
+                <li><strong>Retrieval</strong><span>Local embeddings and a persistent ChromaDB index.</span></li>
+                <li><strong>Generation</strong><span>Optional Gemini, evidence-based abstention and retrieval-only fallback.</span></li>
+                <li><strong>Evaluation</strong><span>Traceable citations, replay, tokens, latency and tests.</span></li>
+              </ol>
+            </section>
           </div>
         </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>86 passing Pytest cases; 2 delivered versions.</li>
+                <li>8 documented successful Gemini calls.</li>
+                <li>Reproducible evaluation report with Gemini 3.5 Flash-Lite and lexical HashingEmbedder.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>The generative evaluation used lexical HashingEmbedder, not semantic embeddings. Local retrieval can use embeddings, but the results do not establish general semantic accuracy. Personal project with public code; no hosted demo.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <a class="portfolio-evidence-link" href="https://github.com/rodrigoniskier/repolens-ai" target="_blank" rel="noopener noreferrer">Public source <span aria-hidden="true">↗</span></a>
+                <a class="portfolio-evidence-link" href="https://github.com/rodrigoniskier/repolens-ai/tree/v0.2.0" target="_blank" rel="noopener noreferrer">Version v0.2.0 <span aria-hidden="true">↗</span></a>
+                <a class="portfolio-evidence-link" href="https://github.com/rodrigoniskier/repolens-ai/blob/v0.2.0/docs/reports/GEMINI_RAG_EVALUATION.md" target="_blank" rel="noopener noreferrer">RAG evaluation report <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
       </article>
-
-      <article class="case" id="clinicaltrack">
-        <div class="case-number">03 <span>DIGITAL PRODUCT</span></div>
-        <div class="case-layout">
-          <div class="case-copy">
-            <h3>ClinicalTrack</h3>
-            <p class="case-tag">Supervised training, internship and placement management</p>
-            <p>Trainees, supervisors, sites, periods and assessments in one workflow, with access defined by supervision relationships.</p>
-            <div class="problem"><span>THE PROBLEM</span><p>Make training progression visible while connecting assessment, supervision and next steps.</p></div>
-            <ul class="skills"><li>Access control</li><li>Relationship-based authorization</li><li>Formative assessment</li></ul>
-            <div class="tags"><span>Django</span><span>Python</span><span>PostgreSQL</span><span>RBAC</span></div>
-            <div class="case-actions">
-              <a class="primary" href="https://rn-clinicaltrack-demo.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
-              <button class="text-link open-gallery" data-project="clinicaltrack" aria-label="View ClinicalTrack screens">Screens</button>
-              <a class="text-link" href="https://github.com/rodrigoniskier/ClinicalTrack" target="_blank" rel="noopener">View code ↗</a>
-            </div>
+      <article class="portfolio-case" id="orcaflow" aria-labelledby="orcaflow-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">03</span><span>Backend / operations</span><span class="portfolio-case-status">Local MVP + public showcase · 2026</span></div>
+          <h3 id="orcaflow-title">OrçaFlow — Rodrigo Niskier Lab</h3>
+          <p class="portfolio-case-summary">Maintenance management from request to next follow-up.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>Scattered requests and quotes make budgets, deadlines and follow-ups hard to track.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>Django MVP manages clients, equipment, requests, quotes and commercial follow-up. A separate React showcase walks through eight steps with fictional data.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>Python</li><li>Django 5.2</li><li>PostgreSQL 17</li><li>React</li><li>TypeScript</li><li>Vite</li><li>GitHub Actions</li></ul></section>
           </div>
-          <div class="screen-shell">
-            <div class="screen-chrome"><span>ClinicalTrack</span><span>Training progress</span></div>
-            <div class="screen-window"><img src="screens/clinicaltrack-dashboard.webp" alt="ClinicalTrack: training progress with synthetic data" width="1348" height="926" loading="lazy" decoding="async"></div>
-            <div class="screen-caption">Demo capture · synthetic data</div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Relational records</strong><span>Clients, equipment and requests with relationships and states.</span></li>
+                <li><strong>Monetary calculations</strong><span>Decimal/ROUND_HALF_UP per item and derived totals.</span></li>
+                <li><strong>Business rules</strong><span>Transactions, referential integrity and status transitions.</span></li>
+                <li><strong>Showcase</strong><span>React/TypeScript tour on Vercel, separate from local backend.</span></li>
+              </ol>
+            </section>
           </div>
         </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>Automated input, permission, regression, persistence and PostgreSQL migration tests; 120 earlier tests preserved (MVP README).</li>
+                <li>Eight-step public showcase using integer calculations and actual captures; project CI.</li>
+            </ul>
+          </section>
+          <figure class="portfolio-shot">
+            <img src="screens/orcaflow-landing.webp" width="1363" height="936" alt="OrçaFlow: actual public showcase capture, showing a simulated commercial workflow with fictional data" loading="lazy" decoding="async">
+            <figcaption><strong>Existing screenshot:</strong> Actual public showcase capture · Portuguese UI · fictional data
+                <button class="text-link open-gallery" data-project="orcaflow" aria-label="View screens of OrçaFlow — Rodrigo Niskier Lab">View more screens</button>
+            </figcaption>
+          </figure>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Django/PostgreSQL 17 MVP remains local and private, with no operational deployment. The showcase is a frontend simulation with temporary state and no backend connection. Approved quotes are not revenue.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <a class="portfolio-evidence-link" href="https://orcaflow-demo.vercel.app/" target="_blank" rel="noopener noreferrer">Public showcase (simulated) <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
       </article>
-
-      <article class="case" id="serviceflow">
-        <div class="case-number">04 <span>DIGITAL PRODUCT</span></div>
-        <div class="case-layout">
-          <div class="case-copy">
-            <h3>ServiceFlow</h3>
-            <p class="case-tag">From service operations to management insights</p>
-            <p>Scattered service records become structured requests with categories, owners, filters and indicators for management.</p>
-            <div class="problem"><span>THE PROBLEM</span><p>Turn service history into accessible information for operations and decision-making.</p></div>
-            <ul class="skills"><li>Process modeling</li><li>Metrics and filters</li><li>CSV · Excel</li></ul>
-            <div class="tags"><span>Django</span><span>Python</span><span>OpenPyXL</span><span>PostgreSQL</span></div>
-            <div class="case-actions">
-              <a class="primary" href="https://rn-serviceflow-demo.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
-              <button class="text-link open-gallery" data-project="serviceflow" aria-label="View ServiceFlow screens">Screens</button>
-              <a class="text-link" href="https://github.com/rodrigoniskier/ServiceFlow" target="_blank" rel="noopener">View code ↗</a>
-            </div>
+      <article class="portfolio-case" id="cleartrace" aria-labelledby="cleartrace-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">04</span><span>FINTECH / DATA</span><span class="portfolio-case-status">v1.0 · 2026</span></div>
+          <h3 id="cleartrace-title">ClearTrace FinTech</h3>
+          <p class="portfolio-case-summary">Payment reconciliation and traceability across international transactions.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>International payment documents and financial movements are fragmented; manual reconciliation can hide discrepancies.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>Offline laboratory for reconciling orders, documents and financial movements. CSV import preserves provenance; monetary amounts use integer minor units, exact ratios and explicit rounding. The analysis records discrepancies and exports evidence for review.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>JavaScript</li><li>Node.js</li><li>CSV</li><li>JSON</li></ul></section>
           </div>
-          <div class="screen-shell">
-            <div class="screen-chrome"><span>ServiceFlow</span><span>Service dashboard</span></div>
-            <div class="screen-window"><img src="screens/serviceflow-dashboard.webp" alt="ServiceFlow: service dashboard with synthetic data" width="1348" height="926" loading="lazy" decoding="async"></div>
-            <div class="screen-caption">Demo capture · synthetic data</div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>CSV import</strong><span>Column mapping, limits and input normalization</span></li>
+                <li><strong>Reconciliation engine</strong><span>Document matching and deterministic monetary calculations</span></li>
+                <li><strong>Discrepancy analysis</strong><span>Explainable alerts, manual review and scenario simulation</span></li>
+                <li><strong>Audit Pack</strong><span>Local ZIP export of reports, spreadsheets and JSON project</span></li>
+              </ol>
+            </section>
           </div>
         </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>10,000 — synthetic orders in the validation dataset</li>
+                <li>49,083 — synthetic records</li>
+                <li>26 — automated project tests</li>
+            </ul>
+          </section>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Validated in Node with synthetic data; UI tests simulate DOM and events. End-to-end real-browser testing, business evaluation and independent review are pending. It does not execute payments or certify compliance. Private source and operation; no public demo.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <p class="portfolio-link-note">No public source or environment link.</p>
+          </div>
+        </section>
       </article>
-
-      <article class="case" id="teammural">
-        <div class="case-number">05 <span>DIGITAL PRODUCT</span></div>
-        <div class="case-layout">
-          <div class="case-copy">
-            <h3>TeamMural</h3>
-            <p class="case-tag">Internal communication for small teams</p>
-            <p>A dedicated space for team coordination, with a general channel, direct conversations and organized history.</p>
-            <div class="problem"><span>THE PROBLEM</span><p>Centralize work communication in a simple environment with conversation-based access.</p></div>
-            <ul class="skills"><li>Authentication</li><li>Private messaging</li><li>Responsive interface</li></ul>
-            <div class="tags"><span>Flask</span><span>Python</span><span>PostgreSQL / SQLite</span><span>JavaScript</span></div>
-            <div class="case-actions">
-              <a class="primary" href="https://rn-teammural-demo.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
-              <button class="text-link open-gallery" data-project="teammural" aria-label="View TeamMural screens">Screens</button>
-              <a class="text-link" href="https://github.com/rodrigoniskier/TeamMural" target="_blank" rel="noopener">View code ↗</a>
-            </div>
+      <article class="portfolio-case" id="niskier-ai-hub" aria-labelledby="niskier-ai-hub-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">05</span><span>GENERATIVE AI / INTEGRATIONS</span><span class="portfolio-case-status">Private laboratory · 2026</span></div>
+          <h3 id="niskier-ai-hub-title">Niskier AI Hub</h3>
+          <p class="portfolio-case-summary">Orchestrate AI alternatives with limits, error handling and traceability.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>Comparing models and incorporating documents requires handling failures, usage limits and hard-to-trace responses across separate tools.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>Experimental research and generation hub. The local edition uses FastAPI, SQLite and CPU inference engines; the private web edition uses Apps Script and Cloudflare Workers, with tasks, response comparison and document text extraction. The editions have distinct storage and capabilities.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Apps Script</li><li>Cloudflare Workers</li><li>LLM APIs</li></ul></section>
           </div>
-          <div class="screen-shell">
-            <div class="screen-chrome"><span>TeamMural</span><span>Team general channel</span></div>
-            <div class="screen-window"><img src="screens/teammural-general.webp" alt="TeamMural: general team channel with synthetic data" width="1363" height="936" loading="lazy" decoding="async"></div>
-            <div class="screen-caption">Demo capture · synthetic data</div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Input and scope</strong><span>Task profile, text extraction and per-project limits</span></li>
+                <li><strong>Routing</strong><span>Adaptation to providers, pauses and error handling</span></li>
+                <li><strong>Comparison and trace</strong><span>Independent responses, status and internal usage metrics</span></li>
+                <li><strong>Bibliographic research</strong><span>PubMed, Europe PMC and Crossref queries, with human checking</span></li>
+              </ol>
+            </section>
           </div>
         </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>16/21 — routes returning a response in the remote integration check</li>
+                <li>36 — recorded Python tests</li>
+                <li>20 — recorded Node tests</li>
+            </ul>
+          </section>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Route checks confirm transport, not model quality or ranking. The dashboard does not verify real-time billing, offer continuous agents or validate clinical use. Public content only in the web edition; private source and operation, no endpoints disclosed.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <p class="portfolio-link-note">No public source or environment link.</p>
+          </div>
+        </section>
+      </article>
+      <article class="portfolio-case" id="rn-documentai" aria-labelledby="rn-documentai-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">06</span><span>Backend / document automation</span><span class="portfolio-case-status">Software project · 2026</span></div>
+          <h3 id="rn-documentai-title">RN DocumentAI</h3>
+          <p class="portfolio-case-summary">Structured academic document generation in DOCX.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>Teaching plans require combining institutional sources with structured data and generating formatted documents.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>Django application combines records, private sources and structured AI generation with history, usage credits and protected downloads.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>Python</li><li>Django</li><li>PostgreSQL</li><li>SQL</li><li>OpenAI API</li><li>DOCX</li><li>Cloudflare R2</li><li>Asaas</li><li>GitHub Actions</li></ul></section>
+          </div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Data and workflow</strong><span>Relational records and validation, document history.</span></li>
+                <li><strong>Files</strong><span>Protected upload/download, R2 storage abstraction.</span></li>
+                <li><strong>Generation</strong><span>Server-side OpenAI integration produces DOCX.</span></li>
+                <li><strong>Credits</strong><span>Authenticated, idempotent webhooks, credit control and CI.</span></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>61 automated test functions documented in README; two GitHub Actions workflows.</li>
+                <li>Project CI succeeded on 19 Nov 2026; migration and Django check procedures documented.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Engineering case only; no operational environment or purchase is offered. Commercial integrations, billing, keys and institutional data are not tested here; no current availability or compliance claim.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <a class="portfolio-evidence-link" href="https://github.com/rodrigoniskier/ai-documentos" target="_blank" rel="noopener noreferrer">Public source <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </article>
+      <article class="portfolio-case" id="mapd-casos" aria-labelledby="mapd-casos-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">07</span><span>Backend / AI and EdTech</span><span class="portfolio-case-status">Educational pilot · 2026</span></div>
+          <h3 id="mapd-casos-title">MAPD Casos</h3>
+          <p class="portfolio-case-summary">Educational simulation with deterministic and AI-assisted pathways.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>Students need simulated decisions with feedback, continuity and availability under constrained resources.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>Django platform with two study modes and separate state; central AI gateway with retries, fallbacks and throttling.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>Python</li><li>Django</li><li>Pydantic</li><li>SQLite</li><li>PostgreSQL</li><li>JavaScript</li><li>Gemini API</li><li>GitHub Actions</li></ul></section>
+          </div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Data and rules</strong><span>Simulated cases, linked decisions and progress per mode.</span></li>
+                <li><strong>AI gateway</strong><span>Model routing, Pydantic validation, idempotency and circuit breaker.</span></li>
+                <li><strong>Resilience</strong><span>Queue, retries, reconnection, rate limiting and health checks.</span></li>
+                <li><strong>Non-AI mode</strong><span>Decision trees with feedback and scoring, no provider calls.</span></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>59 Django tests and 4 Chromium journeys passed in the 25 Dec 2026 engineering review; post-merge CI succeeded.</li>
+                <li>80 documented educational cases; non-AI decision trees for a subset.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Educational use only, does not replace medical assessment; findings do not demonstrate clinical or learning effectiveness. A resource-constrained pilot is not full multi-user production. Source, operational address and student data are withheld.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <p class="portfolio-link-note">No public source or environment link.</p>
+          </div>
+        </section>
+      </article>
+      <article class="portfolio-case" id="comentamed" aria-labelledby="comentamed-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">08</span><span>EDTECH / MEDICAL EDUCATION</span><span class="portfolio-case-status">Educational pilot · 2026</span></div>
+          <h3 id="comentamed-title">ComentaMed (SimulaMed)</h3>
+          <p class="portfolio-case-summary">From question practice to structured review, with explicit AI limitations.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>Formative practice needs feedback, traceable sources and handling of AI failures without interrupting study.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>Formative learning platform with a question bank and assisted generation. The backend queues requests, enforces quotas, reviews outputs against curated sources and uses a labeled bank when generation cannot complete. Responses receive feedback and items can be reviewed.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>JavaScript ESM</li><li>Workers</li><li>SQLite / D1</li><li>Gemini API</li><li>Groq API</li><li>SQL</li></ul></section>
+          </div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Practice request</strong><span>Topic and difficulty, pseudonymous profile and consent</span></li>
+                <li><strong>Persistent queue</strong><span>Atomic reservations, quotas, leases and controlled processing</span></li>
+                <li><strong>Review + fallback</strong><span>Source catalog, automatic review, labeled bank and item suspension</span></li>
+                <li><strong>Feedback and audit</strong><span>Server-side scoring, feedback, local export and faculty review</span></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>D1 — SQL persistence and quota control</li>
+                <li>2 — providers integrated in the architecture</li>
+                <li>14 — local test scripts in the project package</li>
+            </ul>
+          </section>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Independent project, not affiliated with ENAMED. Local technical tests use simulated providers. Content may contain errors; requires human assessment, does not replace medical judgment and does not validate learning outcomes, psychometric equivalence or legal compliance. Rights and privacy remain under review. Source and operational environment are private for this case; no access or sales link.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <p class="portfolio-link-note">No public source or environment link.</p>
+          </div>
+        </section>
+      </article>
+      <article class="portfolio-case" id="exposibot" aria-labelledby="exposibot-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">09</span><span>Backend / AI and documents</span><span class="portfolio-case-status">Personal project · 2026</span></div>
+          <h3 id="exposibot-title">ExposiBot</h3>
+          <p class="portfolio-case-summary">Workspace for research, outlining and content production.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>Notes, sources, AI outputs and final structure may be scattered across tools.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>Flask app brings external research, output validation, assisted analysis, notes and DOCX export into one workspace.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>Pydantic</li><li>Gemini API</li><li>Groq API</li><li>python-docx</li><li>GitHub Actions</li></ul></section>
+          </div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Persistence</strong><span>Flask, SQLAlchemy, migrations and authentication.</span></li>
+                <li><strong>Research and AI</strong><span>Research/generation providers, structured data and Pydantic validation.</span></li>
+                <li><strong>Content</strong><span>Sanitization, source traceability and note organization.</span></li>
+                <li><strong>Documents</strong><span>Final outline and DOCX generation, rate limiting and tests.</span></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>README documents automated tests and a GitHub Actions workflow; CI succeeded on 25 Dec 2026.</li>
+                <li>Input validation, sanitization, usage limits and migrations documented in public source.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Assisted research does not guarantee factual correctness, source relevance or usage rights; human review is required. No operational deployment disclosed or production-use claim.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <a class="portfolio-evidence-link" href="https://github.com/rodrigoniskier/appsermao" target="_blank" rel="noopener noreferrer">Public source <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </article>
+      <article class="portfolio-case" id="aulapulse" aria-labelledby="aulapulse-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">10</span><span>Applied AI / EdTech</span><span class="portfolio-case-status">Integrated MVP · 2026</span></div>
+          <h3 id="aulapulse-title">AulaPulse AI</h3>
+          <p class="portfolio-case-summary">From classroom feedback to a pedagogical decision.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>Feedback fragmented across forms and spreadsheets makes validation, aggregation and synthesis hard.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>Full-stack pipeline connects Google Forms, Sheets and Apps Script to a React/TypeScript dashboard and server-side synthesis, with a separate synthetic demo mode.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>React</li><li>Node.js</li><li>TypeScript</li><li>Google Forms</li><li>Google Sheets</li><li>Apps Script</li><li>Gemini API</li><li>Vercel Functions</li><li>GitHub Actions</li></ul></section>
+          </div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Forms and Sheets</strong><span>Structured collection and consolidation.</span></li>
+                <li><strong>Apps Script</strong><span>Trigger, input validation, concurrency control and SHA-256 deduplication.</span></li>
+                <li><strong>Node.js</strong><span>REST API/Vercel Functions for indicators, separating demo and authenticated access.</span></li>
+                <li><strong>Gemini API</strong><span>On-demand synthesis and module-level graphs.</span></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>22 passing automated CI tests, including simulated external integrations.</li>
+                <li>On 17 Oct 2026: anonymous dashboard access, one fictional submission reflected in indicators, and Gemini synthesis in production (manual check).</li>
+                <li>No npm audit findings in the documented check; this does not guarantee security.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Independent development; private source. Synthetic demo data, free-text feedback and keys do not reach the browser. Manual checks do not demonstrate educational effectiveness or absolute security.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <a class="portfolio-evidence-link" href="https://aulapulse-google-workspace.vercel.app/" target="_blank" rel="noopener noreferrer">Public dashboard <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </article>
+      <article class="portfolio-case" id="atlas-decision-lab" aria-labelledby="atlas-decision-lab-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">11</span><span>ANALYTICS / DECISIONS</span><span class="portfolio-case-status">v1.1 · 2026</span></div>
+          <h3 id="atlas-decision-lab-title">ATLAS Decision Lab</h3>
+          <p class="portfolio-case-summary">Compare alternatives as criteria, risks and scenarios change.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>Choosing among alternatives is difficult when weights, risk and probabilities vary and assumptions are implicit.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>Portable bilingual application in a single HTML file for modeling multicriteria decisions, combining estimates and probabilities and examining changes in leadership. The engine makes assumptions explicit and enables project export and recovery.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>JavaScript</li><li>Node.js</li><li>Python</li><li>NumPy</li><li>Playwright</li><li>HTML</li></ul></section>
+          </div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Modeling</strong><span>Alternatives, criteria, weights, constraints and scenarios</span></li>
+                <li><strong>Monte Carlo simulation</strong><span>Estimates, uncertainty and conditional probabilities</span></li>
+                <li><strong>Sensitivity</strong><span>Weight changes, risk, value of information and constraints</span></li>
+                <li><strong>Local reports</strong><span>JSON export, HTML report and version recovery</span></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>20 — engine and tooling tests passed</li>
+                <li>500 — random projects compared with brute force</li>
+                <li>77 — responsive combinations checked</li>
+            </ul>
+          </section>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Five synthetic cases were compared with a Python/NumPy reference implementation. Offline Chromium and responsive tests are not predictive validation, a user pilot or accessibility certification. Results depend on assumptions. Private source; no public demo.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <p class="portfolio-link-note">No public source or environment link.</p>
+          </div>
+        </section>
+      </article>
+      <article class="portfolio-case" id="clinicaltrack" aria-labelledby="clinicaltrack-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">12</span><span>Backend / access control</span><span class="portfolio-case-status">Public synthetic demo · 2026</span></div>
+          <h3 id="clinicaltrack-title">ClinicalTrack</h3>
+          <p class="portfolio-case-summary">Supervised placements, practice and training management.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>Placement coordination involves periods, locations, supervisors and evaluations; each role needs authorized data.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>Role-based dashboards, supervision relationships, placements and formative assessment.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>Python</li><li>Django</li><li>PostgreSQL</li><li>SQL</li><li>RBAC</li><li>Vercel</li><li>GitHub Actions</li></ul></section>
+          </div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Relational models</strong><span>Trainees, supervisors, sites, periods and evaluations.</span></li>
+                <li><strong>Authorization</strong><span>Role and supervision-relationship permissions.</span></li>
+                <li><strong>Workflow</strong><span>Placement search, formative records and dashboard.</span></li>
+                <li><strong>Isolated demo</strong><span>Django on Vercel with a dedicated PostgreSQL database and fictional data.</span></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>5 documented automated test functions; project CI.</li>
+                <li>10 trainees, 4 supervisors, 20 placements and 40 synthetic evaluations.</li>
+                <li>Write/read workflows verified in browser on 25 Sep 2026.</li>
+            </ul>
+          </section>
+          <figure class="portfolio-shot">
+            <img src="screens/clinicaltrack-dashboard.webp" width="1348" height="926" alt="ClinicalTrack: training progress with synthetic data" loading="lazy" decoding="async">
+            <figcaption><strong>Existing screenshot:</strong> Demo capture · synthetic data
+                <button class="text-link open-gallery" data-project="clinicaltrack" aria-label="View screens of ClinicalTrack">View more screens</button>
+            </figcaption>
+          </figure>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Public portfolio edition with synthetic database and restricted demo access. Do not use real or confidential data; not a production environment.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <a class="portfolio-evidence-link" href="https://rn-clinicaltrack-demo.vercel.app" target="_blank" rel="noopener noreferrer">Synthetic demo <span aria-hidden="true">↗</span></a>
+                <a class="portfolio-evidence-link" href="https://github.com/rodrigoniskier/ClinicalTrack" target="_blank" rel="noopener noreferrer">Public source <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </article>
+      <article class="portfolio-case" id="examforge" aria-labelledby="examforge-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">13</span><span>Backend / AI and EdTech</span><span class="portfolio-case-status">Public synthetic demo · 2026</span></div>
+          <h3 id="examforge-title">ExamForge AI</h3>
+          <p class="portfolio-case-summary">Question bank and AI-assisted assessment workflow.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>Assessment authoring, review and assembly require controls so unapproved items never enter an exam.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>Workflow for drafting, reviewing, editing and exclusively human approval; approved-item assembly and LMS export.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>Python</li><li>Django</li><li>PostgreSQL</li><li>SQL</li><li>Structured output</li><li>Vercel</li><li>GitHub Actions</li></ul></section>
+          </div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Relational bank</strong><span>Base items, components and assessments.</span></li>
+                <li><strong>Drafting and review</strong><span>Structured output; simulated AI in the public edition.</span></li>
+                <li><strong>Approval</strong><span>Human editing, safe copy and approved-item selection.</span></li>
+                <li><strong>Distribution</strong><span>Answer key and Blackboard TXT export.</span></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>10 documented automated test functions; project CI.</li>
+                <li>32 original synthetic questions, 4 components and 2 assembled assessments.</li>
+                <li>Assembly, export and write/read verified in browser on 25 Sep 2026.</li>
+            </ul>
+          </section>
+          <figure class="portfolio-shot">
+            <img src="screens/examforgeai-bank.webp" width="1348" height="926" alt="ExamForge AI: question bank with synthetic data" loading="lazy" decoding="async">
+            <figcaption><strong>Existing screenshot:</strong> Demo capture · synthetic data
+                <button class="text-link open-gallery" data-project="examforge" aria-label="View screens of ExamForge AI">View more screens</button>
+            </figcaption>
+          </figure>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Public portfolio edition with synthetic database and restricted demo access. Do not use real or confidential data; not a production environment. Assisted generation and review are simulated in this edition; it does not validate accuracy or assessment quality.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <a class="portfolio-evidence-link" href="https://rn-examforge-demo.vercel.app" target="_blank" rel="noopener noreferrer">Synthetic demo <span aria-hidden="true">↗</span></a>
+                <a class="portfolio-evidence-link" href="https://github.com/rodrigoniskier/ExamForgeAI" target="_blank" rel="noopener noreferrer">Public source <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </article>
+      <article class="portfolio-case" id="serviceflow" aria-labelledby="serviceflow-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">14</span><span>Backend / workflows</span><span class="portfolio-case-status">Public synthetic demo · 2026</span></div>
+          <h3 id="serviceflow-title">ServiceFlow</h3>
+          <p class="portfolio-case-summary">From operational requests to management indicators.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>Fragmented records make it hard to measure volume, owners, categories and request progress.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>Structured records and history, search, combined filters, dashboard and filter-aware CSV/Excel export.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>Python</li><li>Django</li><li>PostgreSQL</li><li>SQL</li><li>OpenPyXL</li><li>Vercel</li><li>GitHub Actions</li></ul></section>
+          </div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Relational model</strong><span>Requests, categories, responsible users and status.</span></li>
+                <li><strong>Operations</strong><span>Entry, search, history and filters.</span></li>
+                <li><strong>Analytics</strong><span>Management indicators, OpenPyXL and CSV export.</span></li>
+                <li><strong>Isolated demo</strong><span>Dedicated PostgreSQL and Django app on Vercel.</span></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>9 documented automated test functions; project CI.</li>
+                <li>56 synthetic requests, 7 categories and 4 owners.</li>
+                <li>Write/read workflows verified in browser on 25 Sep 2026.</li>
+            </ul>
+          </section>
+          <figure class="portfolio-shot">
+            <img src="screens/serviceflow-dashboard.webp" width="1348" height="926" alt="ServiceFlow: service dashboard with synthetic data" loading="lazy" decoding="async">
+            <figcaption><strong>Existing screenshot:</strong> Demo capture · synthetic data
+                <button class="text-link open-gallery" data-project="serviceflow" aria-label="View screens of ServiceFlow">View more screens</button>
+            </figcaption>
+          </figure>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Public portfolio edition with synthetic database and restricted demo access. Do not use real or confidential data; not a production environment.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <a class="portfolio-evidence-link" href="https://rn-serviceflow-demo.vercel.app" target="_blank" rel="noopener noreferrer">Synthetic demo <span aria-hidden="true">↗</span></a>
+                <a class="portfolio-evidence-link" href="https://github.com/rodrigoniskier/ServiceFlow" target="_blank" rel="noopener noreferrer">Public source <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </article>
+      <article class="portfolio-case" id="teammural" aria-labelledby="teammural-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">15</span><span>Backend / collaboration</span><span class="portfolio-case-status">Public synthetic demo · 2026</span></div>
+          <h3 id="teammural-title">TeamMural</h3>
+          <p class="portfolio-case-summary">Internal communication for small teams.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>Small teams need an internal channel with history, messages and participation-based access.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>General channel, direct conversations, messages and demo attachment, with authentication and authorization.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>Python</li><li>Flask</li><li>PostgreSQL</li><li>SQLite</li><li>SQL</li><li>JavaScript</li><li>Vercel</li><li>GitHub Actions</li></ul></section>
+          </div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Flask + SQL</strong><span>Related users, conversations and messages.</span></li>
+                <li><strong>Authorization</strong><span>Access by conversation participation.</span></li>
+                <li><strong>Interface</strong><span>General channel, history, direct messages and responsiveness.</span></li>
+                <li><strong>Isolated demo</strong><span>Dedicated PostgreSQL; demo attachment and blocked new uploads.</span></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>4 documented automated test functions; project CI.</li>
+                <li>7 members, general channel and 3 synthetic direct conversations.</li>
+                <li>Write/read verified in browser on 25 Sep 2026.</li>
+            </ul>
+          </section>
+          <figure class="portfolio-shot">
+            <img src="screens/teammural-general.webp" width="1363" height="936" alt="TeamMural: general team channel with synthetic data" loading="lazy" decoding="async">
+            <figcaption><strong>Existing screenshot:</strong> Demo capture · synthetic data
+                <button class="text-link open-gallery" data-project="teammural" aria-label="View screens of TeamMural">View more screens</button>
+            </figcaption>
+          </figure>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Public portfolio edition with synthetic database and restricted demo access. Do not use real or confidential data; not a production environment.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <a class="portfolio-evidence-link" href="https://rn-teammural-demo.vercel.app" target="_blank" rel="noopener noreferrer">Synthetic demo <span aria-hidden="true">↗</span></a>
+                <a class="portfolio-evidence-link" href="https://github.com/rodrigoniskier/TeamMural" target="_blank" rel="noopener noreferrer">Public source <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </article>
+      <article class="portfolio-case" id="escalas-medicina" aria-labelledby="escalas-medicina-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">16</span><span>Automation / EdTech</span><span class="portfolio-case-status">Applied workflow · 2026</span></div>
+          <h3 id="escalas-medicina-title">Escalas de Estágio – Medicina</h3>
+          <p class="portfolio-case-summary">From schedule entry to the coordination view.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>Organizing rotations requires consolidating schedule blocks and providing entry and management views without disclosing personal data.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>Structured spreadsheet powers a web app for entry, reading, validation and management.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>Google Sheets</li><li>Google Apps Script</li><li>Google Drive</li><li>JavaScript</li></ul></section>
+          </div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Sheets + Drive</strong><span>Eight schedules and imported blocks.</span></li>
+                <li><strong>Apps Script</strong><span>Reading and entry logic connected to the spreadsheet.</span></li>
+                <li><strong>Interface</strong><span>Four installed screens; empty submissions blocked.</span></li>
+                <li><strong>Management</strong><span>Administrative dashboard and four protected sheets.</span></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>8 schedules loaded; 1,532 blocks checked; 4 installed screens.</li>
+                <li>Initial password registered by the owner on 19 Oct 2026; empty-submission blocking verified.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Full administrative login and permission testing has not yet been confirmed. Spreadsheet, operational environment, personal data and address are withheld; no public demo.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <p class="portfolio-link-note">No public source or environment link.</p>
+          </div>
+        </section>
+      </article>
+      <article class="portfolio-case" id="consultamed" aria-labelledby="consultamed-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">17</span><span>Frontend / workflow management</span><span class="portfolio-case-status">Applied project · 2026</span></div>
+          <h3 id="consultamed-title">ConsultaMed</h3>
+          <p class="portfolio-case-summary">Multi-role scheduling and outpatient workflow organization.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>Operational calendars need distinct views and permissions for service and management roles.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>React/TypeScript app with records, calendar, permissions and real-time updates through Supabase.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>React</li><li>TypeScript</li><li>Vite</li><li>Supabase Auth</li><li>PostgreSQL</li><li>Tailwind CSS</li><li>GitHub Actions</li></ul></section>
+          </div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Frontend</strong><span>Responsive interface and role-based dashboards.</span></li>
+                <li><strong>Authentication</strong><span>Supabase Auth and authorization workflows.</span></li>
+                <li><strong>Persistence</strong><span>PostgreSQL/Supabase, relationships and calendar updates.</span></li>
+                <li><strong>Quality</strong><span>Type checks, build pipeline and database access policies.</span></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>README documents tsc --noEmit and build in CI.</li>
+                <li>No documented automated suite; RLS review checklist included.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>The interface is not a security boundary; appropriate Row Level Security must be validated before real use. Source, operational environment and personal records remain private; no public demo.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <p class="portfolio-link-note">No public source or environment link.</p>
+          </div>
+        </section>
+      </article>
+      <article class="portfolio-case" id="aegis" aria-labelledby="aegis-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">18</span><span>DEFENSIVE SECURITY</span><span class="portfolio-case-status">v0.3.0 · Blocked candidate</span></div>
+          <h3 id="aegis-title">AEGIS Windows Security</h3>
+          <p class="portfolio-case-summary">Local defensive inspection and file integrity evidence.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>Protection indicators and file changes need to be organized into evidence for human analysis without automatic actions.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>C prototype for Windows x64, cross-compiled in Linux, intended to read system-provided indicators, compare folder inventories and issue reports. The first screen is simulated. The design requires no service, driver or telemetry.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>C</li><li>Windows API</li><li>WMI / WSC</li><li>SHA-256</li><li>ASan / UBSan</li></ul></section>
+          </div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Local indicators</strong><span>Intended reading of Windows-reported security indicators</span></li>
+                <li><strong>Integrity inventory</strong><span>SHA-256 file comparison and reporting of partial coverage</span></li>
+                <li><strong>Analysis and evidence</strong><span>Changes flagged for human investigation, no guaranteed detection</span></li>
+                <li><strong>Local reports</strong><span>Recommendations and gaps, no external actions executed</span></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>93 — core assertions using synthetic data</li>
+                <li>108 — re-audit bench checks passed</li>
+                <li>0 — runs on Windows</li>
+            </ul>
+          </section>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Never executed on Windows; unsigned. The same auditor conducted the post-fix re-audit, not an independent reviewer. Tests use Linux substitutes; repeatable builds and static analysis do not clear it for use. It is not antivirus, makes no protection promise and must not be used on personal or production computers. Private source; no executable or demo offered.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <p class="portfolio-link-note">No public source or environment link.</p>
+          </div>
+        </section>
+      </article>
+      <article class="portfolio-case" id="voice-ppt" aria-labelledby="voice-ppt-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">19</span><span>Frontend / multimodal interfaces</span><span class="portfolio-case-status">Archived prototype</span></div>
+          <h3 id="voice-ppt-title">Voice PPT</h3>
+          <p class="portfolio-case-summary">PDF presentations controlled by voice, gestures or keyboard.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>During lectures and presentations, slide controls can interrupt the presenter&#x27;s movement.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>PDF.js renders the file in the browser; voice, gesture and keyboard inputs converge on one navigation function.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>React</li><li>TypeScript</li><li>Vite</li><li>PDF.js</li><li>MediaPipe</li><li>Web Speech API</li></ul></section>
+          </div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Viewer</strong><span>PDF.js with React/TypeScript interface.</span></li>
+                <li><strong>Voice</strong><span>Browser recognition API with word matching and cooldown.</span></li>
+                <li><strong>Gestures</strong><span>MediaPipe, consecutive frames, confidence threshold and GPU/CPU fallback.</span></li>
+                <li><strong>Fallback</strong><span>Keyboard shortcuts and camera-resource cleanup.</span></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>README documents type checking and noise/permission handling design.</li>
+                <li>Public repository is archived; no confirmed independent performance or accessibility validation suite.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Archived prototype, not presented as a maintained application. Recognition depends on browser, device and microphone/camera permissions. No operational demo linked.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <a class="portfolio-evidence-link" href="https://github.com/rodrigoniskier/voice_ppt" target="_blank" rel="noopener noreferrer">Archived public repository <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </article>
+      <article class="portfolio-case" id="sola-scriptura" aria-labelledby="sola-scriptura-title">
+        <header class="portfolio-case-header">
+          <div class="portfolio-case-meta"><span class="portfolio-case-number">20</span><span>Frontend / content architecture</span><span class="portfolio-case-status">Educational portal in development</span></div>
+          <h3 id="sola-scriptura-title">Sola Scriptura</h3>
+          <p class="portfolio-case-summary">Educational portal with curriculum, study material and assessment.</p>
+        </header>
+        <div class="portfolio-case-grid">
+          <div class="portfolio-case-main">
+            <section class="portfolio-field"><h4>Problem</h4><p>An extensive curriculum needs navigation, typed organization and integrity checks for references and assessments.</p></section>
+            <section class="portfolio-field"><h4>Solution</h4><p>React/TypeScript app organizes courses, units, references and assessments with consistency-checking scripts.</p></section>
+            <section class="portfolio-field"><h4>Stack</h4><ul class="portfolio-stack"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>React Router</li><li>GitHub Actions</li><li>Vercel</li></ul></section>
+          </div>
+          <div class="portfolio-architecture">
+            <section class="portfolio-field"><h4>Architecture and flow</h4>
+              <ol class="portfolio-flow">
+                <li><strong>Content model</strong><span>TypeScript types for units, articles and sources.</span></li>
+                <li><strong>Navigation</strong><span>React Router and responsive interface.</span></li>
+                <li><strong>Validation</strong><span>Scripts for coverage, integrity and sources.</span></li>
+                <li><strong>CI</strong><span>Automated content audit and build.</span></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+        <div class="portfolio-case-evidence">
+          <section class="portfolio-field"><h4>Technical evidence</h4>
+            <ul class="portfolio-evidence">
+                <li>README records 19 code tests, validation scripts and audit workflow.</li>
+                <li>Extensive curriculum catalog documented; content volume is not a software complexity metric.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="portfolio-field portfolio-limits"><h4>Scope and limitations</h4><p>Evolving portal; automated checks do not establish validation of all sources, curriculum completion or academic endorsement. Content engineering case, not institutional endorsement.</p></section>
+        <section class="portfolio-field portfolio-link-field"><h4>Evidence links</h4>
+          <div class="portfolio-case-links">
+                <a class="portfolio-evidence-link" href="https://github.com/rodrigoniskier/curso-teologia" target="_blank" rel="noopener noreferrer">Public source <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
       </article>
     </section>
+    <!-- END STANDARDIZED CASE STUDIES -->
 
     <section class="profile section" id="perfil" aria-labelledby="profile-title">
       <span class="eyebrow">PROFESSIONAL PROFILE</span>
@@ -541,21 +1021,6 @@
             <li><a href="mailto:niskier.rodrigo@gmail.com">niskier.rodrigo@gmail.com</a></li>
           </ul>
         </article>
-      </div>
-    </section>
-
-    <section class="other section" id="outros-projetos">
-      <div class="section-heading">
-        <div><span class="eyebrow">MORE PROJECTS</span><h2>Additional work</h2></div>
-        <p>Interfaces, content, AI and automation across different domains.</p>
-      </div>
-      <div class="other-grid">
-        <a class="other-project" href="https://github.com/rodrigoniskier/curso-teologia" target="_blank" rel="noopener"><div><h3>Sola Scriptura</h3><span aria-hidden="true">↗</span></div><p>Educational portal, curriculum architecture and content design.</p><small>React · TypeScript · Vite</small></a>
-        <a class="other-project" href="https://github.com/rodrigoniskier/ai-documentos" target="_blank" rel="noopener"><div><h3>RN DocumentAI</h3><span aria-hidden="true">↗</span></div><p>Structured document generation for academic workflows.</p><small>Django · AI · Documents</small></a>
-        <a class="other-project" href="https://github.com/rodrigoniskier/mapdcasos" target="_blank" rel="noopener"><div><h3>MAPD Casos</h3><span aria-hidden="true">↗</span></div><p>Case simulation, decision trees and learning analytics.</p><small>Django · AI · Analytics</small></a>
-        <a class="other-project" href="https://github.com/rodrigoniskier/voice_ppt" target="_blank" rel="noopener"><div><h3>Voice PPT</h3><span aria-hidden="true">↗</span></div><p>PDF presentations with voice, gesture and keyboard interaction.</p><small>React · PDF.js · MediaPipe</small></a>
-        <a class="other-project" href="https://github.com/rodrigoniskier/consultamed" target="_blank" rel="noopener"><div><h3>ConsultaMed</h3><span aria-hidden="true">↗</span></div><p>Scheduling, user roles and outpatient workflow organization.</p><small>React · TypeScript · Supabase</small></a>
-        <a class="other-project" href="https://github.com/rodrigoniskier/appsermao" target="_blank" rel="noopener"><div><h3>ExposiBot</h3><span aria-hidden="true">↗</span></div><p>Workspace for researching, organizing and preparing content with AI assistance.</p><small>Flask · SQLAlchemy · AI</small></a>
       </div>
     </section>
 

@@ -1,15 +1,14 @@
-"""Regression tests for the bilingual case/gallery publishing contract."""
-import importlib.util
+"""Regression checks for the generated bilingual portfolio and its privacy contract."""
 from pathlib import Path
-import re
+import json
 import shutil
 import tempfile
 import unittest
 
-REPOSITORY = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("portfolio_verify", REPOSITORY / "verify.py")
-verify = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(verify)
+import render_cases
+import verify
+
+REPO = Path(__file__).resolve().parents[1]
 
 
 class PortfolioContractTests(unittest.TestCase):
@@ -17,202 +16,173 @@ class PortfolioContractTests(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         self.fixture = Path(self.directory.name)
-        for name in ("index.html", "en.html", "projects.json", "script.js", "style.css", "robots.txt", "sitemap.xml"):
-            shutil.copy2(REPOSITORY / name, self.fixture / name)
-        shutil.copytree(REPOSITORY / "screens", self.fixture / "screens")
-        self.original_root = verify.ROOT
+        for name in ("index.html", "en.html", "case-studies.json", "projects.json", "script.js", "style.css", "robots.txt", "sitemap.xml"):
+            shutil.copy2(REPO / name, self.fixture / name)
+        shutil.copytree(REPO / "screens", self.fixture / "screens")
+        old = verify.ROOT
         verify.ROOT = self.fixture
-        self.addCleanup(setattr, verify, "ROOT", self.original_root)
+        self.addCleanup(setattr, verify, "ROOT", old)
 
-    def edit(self, name, change):
+    def edit(self, name, function):
         path = self.fixture / name
-        path.write_text(change(path.read_text(encoding="utf-8")), encoding="utf-8")
+        path.write_text(function(path.read_text(encoding="utf-8")), encoding="utf-8")
 
-    def test_real_five_case_fixture_passes(self):
-        verify.verify()
-
-
-    def test_missing_escalas_spotlight_is_rejected(self):
-        self.edit("index.html", lambda s: re.sub(
-            r'<section class="repolens-spotlight escalas-spotlight".*?</section>', "", s, flags=re.S
-        ))
-        with self.assertRaises(AssertionError):
-            verify.verify()
-
-    def test_escalas_missing_admin_validation_disclaimer_is_rejected(self):
-        self.edit("en.html", lambda s: s.replace("have not yet been confirmed", "are fully validated"))
-        with self.assertRaises(AssertionError):
-            verify.verify()
-
-    def test_escalas_incorrect_password_status_is_rejected(self):
-        self.edit("index.html", lambda s: s.replace("cadastrada", "não configurada"))
-        with self.assertRaises(AssertionError):
-            verify.verify()
-
-    def test_escalas_public_app_link_is_rejected(self):
-        self.edit("index.html", lambda s: s.replace(
-            '<section class="repolens-spotlight escalas-spotlight" id="escalas-medicina"',
-            '<section class="repolens-spotlight escalas-spotlight" id="escalas-medicina"'
-        ).replace(
-            '<h3 id="escalas-medicina-title">',
-            '<a href="https://script.google.com/s/mock">Open app</a><h3 id="escalas-medicina-title">'
-        ))
-        with self.assertRaises(AssertionError):
-            verify.verify()
-
-    def test_missing_aulapulse_spotlight_is_rejected(self):
-        self.edit("index.html", lambda s: re.sub(
-            r'<section class="repolens-spotlight aulapulse-spotlight".*?</section>', "", s, flags=re.S
-        ))
-        with self.assertRaises(AssertionError):
-            verify.verify()
-
-    def test_wrong_aulapulse_live_url_is_rejected(self):
-        self.edit("en.html", lambda s: s.replace("https://aulapulse-google-workspace.vercel.app/", "https://example.invalid/"))
-        with self.assertRaises(AssertionError):
-            verify.verify()
-
-    def test_missing_repolens_spotlight_is_rejected(self):
-        self.edit("en.html", lambda s: re.sub(
-            r'<section class="repolens-spotlight".*?</section>', "", s, flags=re.S
-        ))
-        with self.assertRaises(AssertionError):
-            verify.verify()
-
-    def test_missing_repolens_evaluation_link_is_rejected(self):
-        self.edit("index.html", lambda s: s.replace("GEMINI_RAG_EVALUATION.md", "missing-report.md"))
-        with self.assertRaises(AssertionError):
-            verify.verify()
-
-    def test_gallery_manifest_mismatch_is_rejected(self):
-        self.edit("script.js", lambda s: s.replace("orcaflow-budget.webp", "missing-screen.webp"))
-        with self.assertRaises(AssertionError):
-            verify.verify()
-
-    def test_missing_english_case_is_rejected(self):
-        self.edit("en.html", lambda s: re.sub(r'<article class="case" id="orcaflow">.*?</article>', "", s, flags=re.S))
-        with self.assertRaises(AssertionError):
-            verify.verify()
-
-    def test_unsafe_new_tab_cta_is_rejected(self):
-        self.edit("index.html", lambda s: s.replace('href="https://orcaflow-demo.vercel.app/" target="_blank" rel="noopener noreferrer"', 'href="https://orcaflow-demo.vercel.app/" target="_blank"'))
-        with self.assertRaises(AssertionError):
-            verify.verify()
-
-    def test_orcaflow_code_link_is_rejected(self):
-        self.edit("index.html", lambda s: s.replace('<article class="case" id="orcaflow">', '<article class="case" id="orcaflow"><a href="https://example.invalid/code">Code</a>'))
-        with self.assertRaises(AssertionError):
-            verify.verify()
-
-    def test_screenshot_above_budget_is_rejected(self):
-        path = self.fixture / "screens/orcaflow-landing.webp"
-        path.write_bytes(path.read_bytes() + b"x" * 200_000)
-        with self.assertRaises(AssertionError):
-            verify.verify()
-
-
-    # --- GoRelay showcase and ATS readability -------------------------------------------
+    def mutate_case(self, cid, fn):
+        path = self.fixture / "case-studies.json"
+        cases = json.loads(path.read_text(encoding="utf-8"))
+        fn(next(c for c in cases if c["id"] == cid))
+        path.write_text(json.dumps(cases, ensure_ascii=False, indent=2), encoding="utf-8")
+        render_cases.run(self.fixture)
 
     def reject(self):
-        with self.assertRaises(AssertionError):
-            verify.verify()
-
-    def test_missing_gorelay_spotlight_is_rejected(self):
-        self.edit("index.html", lambda s: re.sub(
-            r'<section class="repolens-spotlight gorelay-spotlight".*?</section>', "", s, flags=re.S
-        ))
-        self.reject()
-
-    def test_gorelay_non_repository_link_is_rejected(self):
-        self.edit("en.html", lambda s: s.replace(
-            '<h3 id="gorelay-title">', '<a href="https://example.invalid/demo">Demo</a><h3 id="gorelay-title">'
-        ))
-        self.reject()
-
-    def test_gorelay_without_production_disclaimer_is_rejected(self):
-        self.edit("en.html", lambda s: s.replace("not a production service", "ready for production"))
-        self.reject()
-
-    def test_gorelay_without_exactly_once_disclaimer_is_rejected(self):
-        self.edit("index.html", lambda s: s.replace("Não há alegação de exactly-once, capacidade ou SLA", "Entrega exatamente uma vez garantida"))
-        self.reject()
-
-    def test_gorelay_missing_screenshot_is_rejected(self):
-        (self.fixture / "screens/gorelay-dashboard.webp").unlink()
         with self.assertRaises((AssertionError, FileNotFoundError)):
             verify.verify()
 
-    def test_gorelay_must_lead_the_showcases(self):
-        def move_last(s):
-            block = re.search(r'<section class="repolens-spotlight gorelay-spotlight".*?</section>\s*', s, flags=re.S).group(0)
-            s = s.replace(block, "")
-            return s.replace('<article class="case" id="orcaflow">', block + '<article class="case" id="orcaflow">')
-        self.edit("index.html", move_last)
+    def test_actual_twenty_case_fixture(self):
+        verify.verify()
+
+    def test_reordered_cases_rejected_even_if_regenerated(self):
+        path = self.fixture / "case-studies.json"
+        cases = json.loads(path.read_text())
+        cases[0], cases[1] = cases[1], cases[0]
+        path.write_text(json.dumps(cases))
+        render_cases.run(self.fixture)
         self.reject()
 
-    def test_word_gluing_line_break_is_rejected(self):
+    def test_missing_legacy_case_rejected(self):
+        path = self.fixture / "case-studies.json"
+        cases = json.loads(path.read_text())
+        path.write_text(json.dumps([c for c in cases if c["id"] != "sola-scriptura"]))
+        render_cases.run(self.fixture)
+        self.reject()
+
+    def test_missing_english_field_rejected_even_if_regenerated(self):
+        self.mutate_case("repolens", lambda c: c["en"].update(problem=""))
+        self.reject()
+
+    def test_missing_architecture_step_rejected(self):
+        self.mutate_case("orcaflow", lambda c: c["en"]["architecture"].pop())
+        self.reject()
+
+    def test_evidence_parity_rejected(self):
+        self.mutate_case("cleartrace", lambda c: c["en"]["evidence"].pop())
+        self.reject()
+
+    def test_missing_new_fragment_rejected(self):
+        self.edit("index.html", lambda s: s.replace('id="comentamed"', 'id="other-id"'))
+        self.reject()
+
+    def test_nonuniform_card_heading_rejected(self):
+        self.edit("en.html", lambda s: s.replace("<h4>Problem</h4>", "<h4>Different layout</h4>", 1))
+        self.reject()
+
+    def test_manual_page_drift_rejected(self):
+        self.edit("index.html", lambda s: s.replace("Complexidade", "Complexidade editorial", 1).replace("complexidade técnica demonstrada", "prioridade por tema"))
+        self.reject()
+
+    def test_legacy_alias_rejected_when_missing(self):
+        self.edit("en.html", lambda s: s.replace('id="outros-projetos"', 'id="unused-index"'))
+        self.reject()
+
+    def test_broken_index_fragment_rejected(self):
+        self.edit("index.html", lambda s: s.replace('href="#aegis"', 'href="#missing"'))
+        self.reject()
+
+    def test_private_repo_link_rejected_even_if_regenerated(self):
+        self.mutate_case("mapd-casos", lambda c: c["links"].append({"url":verify.GH+"mapdcasos","pt":"Código","en":"Code"}))
+        self.reject()
+
+    def test_private_demo_link_rejected(self):
+        self.mutate_case("niskier-ai-hub", lambda c: c["links"].append({"url":"https://example.invalid/private","pt":"Demo","en":"Demo"}))
+        self.reject()
+
+    def test_buried_operational_url_rejected(self):
+        self.mutate_case("consultamed", lambda c: c["pt"].update(solution="Veja https://example.invalid/operational"))
+        self.reject()
+
+    def test_missing_approved_public_link_rejected(self):
+        self.mutate_case("serviceflow", lambda c: c["links"].pop())
+        self.reject()
+
+    def test_orcaflow_code_link_rejected(self):
+        self.mutate_case("orcaflow", lambda c: c["links"].append({"url":"https://example.invalid/code","pt":"Código","en":"Code"}))
+        self.reject()
+
+    def test_executable_link_rejected(self):
+        self.mutate_case("aegis", lambda c: c["links"].append({"url":"https://example.invalid/aegis.exe","pt":"Arquivo","en":"File"}))
+        self.reject()
+
+    def test_aegis_no_windows_validation_rejected_when_removed(self):
+        self.mutate_case("aegis", lambda c: c["en"].update(limits=c["en"]["limits"].replace("Never executed on Windows","Validated on Windows")))
+        self.reject()
+
+    def test_comentamed_nonclinical_limit_rejected_when_removed(self):
+        self.mutate_case("comentamed", lambda c: c["pt"].update(limits=c["pt"]["limits"].replace("não substitui parecer médico","orienta a prática médica")))
+        self.reject()
+
+    def test_gorelay_production_limit_rejected_when_removed(self):
+        self.mutate_case("gorelay", lambda c: c["en"].update(limits=c["en"]["limits"].replace("not a production service","ready for production")))
+        self.reject()
+
+    def test_repolens_lexical_limitation_rejected_when_removed(self):
+        self.mutate_case("repolens", lambda c: c["pt"].update(limits=c["pt"]["limits"].replace("HashingEmbedder lexical","embeddings semânticos")))
+        self.reject()
+
+    def test_escalas_admin_validation_disclaimer_required(self):
+        self.mutate_case("escalas-medicina", lambda c: c["en"].update(limits=c["en"]["limits"].replace("has not yet been confirmed","is fully validated")))
+        self.reject()
+
+    def test_wrong_aulapulse_url_rejected(self):
+        self.mutate_case("aulapulse", lambda c: c["links"][0].update(url="https://example.invalid/"))
+        self.reject()
+
+    def test_gallery_manifest_mismatch_rejected(self):
+        self.edit("script.js", lambda s: s.replace("orcaflow-budget.webp", "missing-screen.webp"))
+        self.reject()
+
+    def test_gorelay_missing_existing_screenshot_rejected(self):
+        (self.fixture / "screens/gorelay-dashboard.webp").unlink()
+        self.reject()
+
+    def test_screenshot_above_budget_rejected(self):
+        p = self.fixture / "screens/orcaflow-landing.webp"
+        p.write_bytes(p.read_bytes() + b"x" * 200_000)
+        self.reject()
+
+    def test_unsafe_external_target_rejected(self):
+        self.edit("index.html", lambda s: s.replace('target="_blank" rel="noopener noreferrer"', 'target="_blank"', 1))
+        self.reject()
+
+    def test_word_gluing_line_break_rejected(self):
         self.edit("index.html", lambda s: s.replace("Ideias que viram <br>", "Ideias que viram<br>"))
         self.reject()
 
-    def test_missing_go_skill_keyword_is_rejected(self):
+    def test_missing_go_ats_keyword_rejected(self):
         self.edit("en.html", lambda s: s.replace("Go (Golang), ", ""))
         self.reject()
 
-    def test_decorative_arrow_in_contact_link_is_rejected(self):
-        self.edit("index.html", lambda s: s.replace(
-            '<li><a href="mailto:niskier.rodrigo@gmail.com">niskier.rodrigo@gmail.com</a></li>',
-            '<li><a href="mailto:niskier.rodrigo@gmail.com">niskier.rodrigo@gmail.com ↗</a></li>'
-        ))
+    def test_decorative_arrow_contact_rejected(self):
+        self.edit("index.html", lambda s: s.replace('>niskier.rodrigo@gmail.com</a>', '>niskier.rodrigo@gmail.com ↗</a>'))
         self.reject()
 
-    def test_missing_social_metadata_is_rejected(self):
+    def test_missing_social_metadata_rejected(self):
         self.edit("en.html", lambda s: s.replace('<meta name="twitter:title"', '<meta name="x-removed"'))
         self.reject()
 
-    def test_json_ld_without_software_project_is_rejected(self):
+    def test_missing_software_json_ld_rejected(self):
         self.edit("index.html", lambda s: s.replace('"@type":"SoftwareSourceCode"', '"@type":"CreativeWork"'))
         self.reject()
 
-    def test_sitemap_missing_english_page_is_rejected(self):
+    def test_sitemap_missing_english_rejected(self):
         self.edit("sitemap.xml", lambda s: s.replace("<loc>https://rn-dev-portfolio-orcin.vercel.app/en.html</loc>", ""))
         self.reject()
 
-    def test_robots_without_sitemap_is_rejected(self):
+    def test_robots_without_sitemap_rejected(self):
         self.edit("robots.txt", lambda s: s.replace("Sitemap:", "# Sitemap:"))
         self.reject()
 
-    def test_print_css_that_hides_spotlight_text_is_rejected(self):
-        self.edit("style.css", lambda s: s.replace(".repolens-spotlight{display:block;background:#fff!important;", ".repolens-spotlight-x{display:block;"))
-        self.reject()
-
-    def test_new_case_missing_in_english_is_rejected(self):
-        self.edit("en.html", lambda s: re.sub(
-            r'<section class="repolens-spotlight new-case cleartrace-spotlight".*?</section>', "", s, flags=re.S
-        ))
-        self.reject()
-
-    def test_new_case_external_preview_is_rejected(self):
-        self.edit("index.html", lambda s: s.replace(
-            '<h3 id="niskier-ai-hub-title">', '<a href="https://example.invalid/test">Try</a><h3 id="niskier-ai-hub-title">'
-        ))
-        self.reject()
-
-    def test_new_case_uncertain_windows_validation_is_rejected(self):
-        self.edit("en.html", lambda s: s.replace("Never executed on Windows", "Validated on Windows"))
-        self.reject()
-
-    def test_new_case_no_clickable_executable_is_enforced(self):
-        self.edit("en.html", lambda s: s.replace(
-            '<h3 id="aegis-title">', '<a href="file.exe">Download</a><h3 id="aegis-title">'
-        ))
-        self.reject()
-
-    def test_comentamed_non_medical_use_disclaimer_is_enforced(self):
-        self.edit("index.html", lambda s: s.replace("não substitui parecer médico", "recomenda condutas"))
-        self.reject()
-
-    def test_recent_case_navigation_is_enforced(self):
-        self.edit("index.html", lambda s: s.replace('<a href="#atlas-decision-lab">ATLAS Decision Lab</a>', ""))
+    def test_print_header_missing_white_background_rejected(self):
+        self.edit("style.css", lambda s: s.replace(".portfolio-case-header{background:#fff!important", ".portfolio-case-header{background:#111!important"))
         self.reject()
 
 
