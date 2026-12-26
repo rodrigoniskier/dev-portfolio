@@ -155,6 +155,131 @@
         </div>
         <figure class="gorelay-shot"><img src="screens/gorelay-dashboard.webp" alt="GoRelay local dashboard: delivered events, attempts and failure lab (synthetic data)" width="1363" height="975" loading="lazy" decoding="async"><figcaption>GoRelay local dashboard · synthetic data · 200, 429, 503 and timeout scenarios</figcaption></figure>
       </section>
+      <div class="recent-cases-intro" aria-labelledby="recent-cases-title">
+        <div><span class="eyebrow">ENGINEERING CASE STUDIES · DECEMBER 2026</span><h3 id="recent-cases-title">New projects, documented with clear limits.</h3>
+          <p>Technical summaries use text and diagrams, not screenshots of private operational systems. They describe documented engineering work and its stated validation scope.</p></div>
+        <nav class="recent-cases-nav" aria-label="New case studies"><a href="#cleartrace">ClearTrace</a><a href="#atlas-decision-lab">ATLAS Decision Lab</a><a href="#niskier-ai-hub">Niskier AI Hub</a><a href="#comentamed">ComentaMed (SimulaMed)</a><a href="#aegis">AEGIS</a></nav>
+      </div>
+      <section class="repolens-spotlight new-case cleartrace-spotlight" id="cleartrace" aria-labelledby="cleartrace-title">
+        <div class="repolens-copy">
+          <div class="repolens-topline"><span>PERSONAL PROJECT · FINTECH / DATA</span><span>v1.0 · 2026</span></div>
+          <h3 id="cleartrace-title">ClearTrace <em>FinTech.</em></h3>
+          <p class="repolens-subtitle">Payment reconciliation and traceability across international transactions.</p>
+          <p>Offline laboratory for reconciling orders, documents and financial movements. CSV import preserves provenance; monetary amounts use integer minor units, exact ratios and explicit rounding. The analysis records discrepancies and exports evidence for review.</p>
+          <div class="repolens-numbers" aria-label="Documented validation figures">
+            <div><strong>10,000</strong><span>synthetic orders in the validation dataset</span></div>
+            <div><strong>49,083</strong><span>synthetic records</span></div>
+            <div><strong>26</strong><span>automated project tests</span></div>
+          </div>
+        </div>
+        <div class="repolens-technical">
+          <p class="repolens-diagram-title">RECONCILIATION AND AUDIT PIPELINE</p>
+          <ol class="repolens-flow">
+            <li><span>01</span><div><strong>CSV import</strong><small>Column mapping, limits and input normalization</small></div></li>
+            <li><span>02</span><div><strong>Reconciliation engine</strong><small>Document matching and deterministic monetary calculations</small></div></li>
+            <li><span>03</span><div><strong>Discrepancy analysis</strong><small>Explainable alerts, manual review and scenario simulation</small></div></li>
+            <li><span>04</span><div><strong>Audit Pack</strong><small>Local ZIP export of reports, spreadsheets and JSON project</small></div></li>
+          </ol>
+          <div class="repolens-tags"><span>JavaScript</span><span>Node.js</span><span>CSV / JSON</span><span>Integer arithmetic</span><span>Automated tests</span><span>Offline processing</span></div>
+          <p class="repolens-disclaimer"><strong>Scope and limitations:</strong> Validated in Node with synthetic data; UI tests simulate DOM and events. End-to-end real-browser testing, business evaluation and independent review are pending. It does not execute payments or certify compliance. Private source and operation; no public demo.</p>
+        </div>
+      </section>
+      <section class="repolens-spotlight new-case atlas-decision-lab-spotlight" id="atlas-decision-lab" aria-labelledby="atlas-decision-lab-title">
+        <div class="repolens-copy">
+          <div class="repolens-topline"><span>PERSONAL PROJECT · ANALYTICS / DECISIONS</span><span>v1.1 · 2026</span></div>
+          <h3 id="atlas-decision-lab-title">ATLAS <em>Decision Lab.</em></h3>
+          <p class="repolens-subtitle">Compare alternatives as criteria, risks and scenarios change.</p>
+          <p>Portable bilingual application in a single HTML file for modeling multicriteria decisions, combining estimates and probabilities and examining changes in leadership. The engine makes assumptions explicit and enables project export and recovery.</p>
+          <div class="repolens-numbers" aria-label="Documented validation figures">
+            <div><strong>20</strong><span>engine and tooling tests passed</span></div>
+            <div><strong>500</strong><span>random projects compared with brute force</span></div>
+            <div><strong>77</strong><span>responsive combinations checked</span></div>
+          </div>
+        </div>
+        <div class="repolens-technical">
+          <p class="repolens-diagram-title">DECISION ANALYSIS ENGINE</p>
+          <ol class="repolens-flow">
+            <li><span>01</span><div><strong>Modeling</strong><small>Alternatives, criteria, weights, constraints and scenarios</small></div></li>
+            <li><span>02</span><div><strong>Monte Carlo simulation</strong><small>Estimates, uncertainty and conditional probabilities</small></div></li>
+            <li><span>03</span><div><strong>Sensitivity</strong><small>Weight changes, risk, value of information and constraints</small></div></li>
+            <li><span>04</span><div><strong>Local reports</strong><small>JSON export, HTML report and version recovery</small></div></li>
+          </ol>
+          <div class="repolens-tags"><span>JavaScript</span><span>Node.js</span><span>Python / NumPy</span><span>Monte Carlo</span><span>Playwright</span><span>Offline apps</span></div>
+          <p class="repolens-disclaimer"><strong>Scope and limitations:</strong> Five synthetic cases were compared with a Python/NumPy reference implementation. Offline Chromium and responsive tests are not predictive validation, a user pilot or accessibility certification. Results depend on assumptions. Private source; no public demo.</p>
+        </div>
+      </section>
+      <section class="repolens-spotlight new-case niskier-ai-hub-spotlight" id="niskier-ai-hub" aria-labelledby="niskier-ai-hub-title">
+        <div class="repolens-copy">
+          <div class="repolens-topline"><span>PERSONAL PROJECT · GENERATIVE AI / INTEGRATIONS</span><span>Private laboratory · 2026</span></div>
+          <h3 id="niskier-ai-hub-title">Niskier <em>AI Hub.</em></h3>
+          <p class="repolens-subtitle">Orchestrate AI alternatives with limits, error handling and traceability.</p>
+          <p>Experimental research and generation hub. The local edition uses FastAPI, SQLite and CPU inference engines; the private web edition uses Apps Script and Cloudflare Workers, with tasks, response comparison and document text extraction. The editions have distinct storage and capabilities.</p>
+          <div class="repolens-numbers" aria-label="Documented validation figures">
+            <div><strong>16/21</strong><span>routes returning a response in the remote integration check</span></div>
+            <div><strong>36</strong><span>recorded Python tests</span></div>
+            <div><strong>20</strong><span>recorded Node tests</span></div>
+          </div>
+        </div>
+        <div class="repolens-technical">
+          <p class="repolens-diagram-title">ORCHESTRATION AND RESPONSE FLOW</p>
+          <ol class="repolens-flow">
+            <li><span>01</span><div><strong>Input and scope</strong><small>Task profile, text extraction and per-project limits</small></div></li>
+            <li><span>02</span><div><strong>Routing</strong><small>Adaptation to providers, pauses and error handling</small></div></li>
+            <li><span>03</span><div><strong>Comparison and trace</strong><small>Independent responses, status and internal usage metrics</small></div></li>
+            <li><span>04</span><div><strong>Bibliographic research</strong><small>PubMed, Europe PMC and Crossref queries, with human checking</small></div></li>
+          </ol>
+          <div class="repolens-tags"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>Apps Script</span><span>Cloudflare Workers</span><span>LLM APIs</span><span>Orchestration</span><span>Quotas</span></div>
+          <p class="repolens-disclaimer"><strong>Scope and limitations:</strong> Route checks confirm transport, not model quality or ranking. The dashboard does not verify real-time billing, offer continuous agents or validate clinical use. Public content only in the web edition; private source and operation, no endpoints disclosed.</p>
+        </div>
+      </section>
+      <section class="repolens-spotlight new-case comentamed-spotlight" id="comentamed" aria-labelledby="comentamed-title">
+        <div class="repolens-copy">
+          <div class="repolens-topline"><span>PERSONAL PROJECT · EDTECH / MEDICAL EDUCATION</span><span>Educational pilot · 2026</span></div>
+          <h3 id="comentamed-title">ComentaMed <em>(SimulaMed).</em></h3>
+          <p class="repolens-subtitle">From question practice to structured review, with explicit AI limitations.</p>
+          <p>Formative learning platform with a question bank and assisted generation. The backend queues requests, enforces quotas, reviews outputs against curated sources and uses a labeled bank when generation cannot complete. Responses receive feedback and items can be reviewed.</p>
+          <div class="repolens-numbers" aria-label="Documented validation figures">
+            <div><strong>188</strong><span>2025/2026 official exam items in the documented bank</span></div>
+            <div><strong>2</strong><span>providers integrated in the architecture</span></div>
+            <div><strong>14</strong><span>local test scripts in the project package</span></div>
+          </div>
+        </div>
+        <div class="repolens-technical">
+          <p class="repolens-diagram-title">GENERATION AND CONTROLLED REVIEW FLOW</p>
+          <ol class="repolens-flow">
+            <li><span>01</span><div><strong>Practice request</strong><small>Topic and difficulty, pseudonymous profile and consent</small></div></li>
+            <li><span>02</span><div><strong>Persistent queue</strong><small>Atomic reservations, quotas, leases and controlled processing</small></div></li>
+            <li><span>03</span><div><strong>Review + fallback</strong><small>Source catalog, automatic review, labeled bank and item suspension</small></div></li>
+            <li><span>04</span><div><strong>Feedback and audit</strong><small>Server-side scoring, feedback, local export and faculty review</small></div></li>
+          </ol>
+          <div class="repolens-tags"><span>JavaScript ESM</span><span>Workers</span><span>SQLite / D1</span><span>SQL migrations</span><span>Gemini / Groq</span><span>Mock-based tests</span><span>EdTech</span></div>
+          <p class="repolens-disclaimer"><strong>Scope and limitations:</strong> Independent project, not affiliated with ENAMED. Local technical tests use simulated providers. Content may contain errors; requires human assessment, does not replace medical judgment and does not validate learning outcomes, psychometric equivalence or legal compliance. Rights and privacy remain under review. Source and operational environment are private for this case; no access or sales link.</p>
+        </div>
+      </section>
+      <section class="repolens-spotlight new-case aegis-spotlight" id="aegis" aria-labelledby="aegis-title">
+        <div class="repolens-copy">
+          <div class="repolens-topline"><span>ENGINEERING PROTOTYPE · DEFENSIVE SECURITY</span><span>v0.3.0 · Blocked candidate</span></div>
+          <h3 id="aegis-title">AEGIS <em>Windows Security.</em></h3>
+          <p class="repolens-subtitle">Local defensive inspection and file integrity evidence.</p>
+          <p>C prototype for Windows x64, cross-compiled in Linux, intended to read system-provided indicators, compare folder inventories and issue reports. The first screen is simulated. The design requires no service, driver or telemetry.</p>
+          <div class="repolens-numbers" aria-label="Documented validation figures">
+            <div><strong>93</strong><span>core assertions using synthetic data</span></div>
+            <div><strong>108</strong><span>re-audit bench checks passed</span></div>
+            <div><strong>0</strong><span>runs on Windows</span></div>
+          </div>
+        </div>
+        <div class="repolens-technical">
+          <p class="repolens-diagram-title">CANDIDATE INSPECTION SCOPES</p>
+          <ol class="repolens-flow">
+            <li><span>01</span><div><strong>Local indicators</strong><small>Intended reading of Windows-reported security indicators</small></div></li>
+            <li><span>02</span><div><strong>Integrity inventory</strong><small>SHA-256 file comparison and reporting of partial coverage</small></div></li>
+            <li><span>03</span><div><strong>Analysis and evidence</strong><small>Changes flagged for human investigation, no guaranteed detection</small></div></li>
+            <li><span>04</span><div><strong>Local reports</strong><small>Recommendations and gaps, no external actions executed</small></div></li>
+          </ol>
+          <div class="repolens-tags"><span>C</span><span>Windows API</span><span>WMI / WSC</span><span>SHA-256</span><span>Cross-build</span><span>ASan / UBSan</span><span>Simulated tests</span></div>
+          <p class="repolens-disclaimer"><strong>Scope and limitations:</strong> Never executed on Windows; unsigned. The same auditor conducted the post-fix re-audit, not an independent reviewer. Tests use Linux substitutes; repeatable builds and static analysis do not clear it for use. It is not antivirus, makes no protection promise and must not be used on personal or production computers. Private source; no executable or demo offered.</p>
+        </div>
+      </section>
       <section class="repolens-spotlight escalas-spotlight" id="escalas-medicina" aria-labelledby="escalas-medicina-title">
         <div class="repolens-copy">
           <div class="repolens-topline"><span>APPLIED PROJECT · EDTECH / MEDICAL EDUCATION</span><span>Published web app · 2026</span></div>

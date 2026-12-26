@@ -109,6 +109,52 @@ def verify_site_files():
         "Print CSS must render the dark spotlights as black on white"
 
 
+# New private-source summaries are public text only; preserve language parity and limits.
+NEW_CASE_IDS = ("cleartrace", "atlas-decision-lab", "niskier-ai-hub", "comentamed", "aegis")
+
+
+def verify_recent_cases(source, page, language, filename):
+    marker = '<section class="repolens-spotlight new-case '
+    found = re.findall(r'<section class="repolens-spotlight new-case [^"]+" id="([^"]+)"', source)
+    assert tuple(found) == NEW_CASE_IDS, f"Missing or reordered recent cases in {filename}"
+    start = source.index('<section class="repolens-spotlight gorelay-spotlight"')
+    end = source.index('<section class="repolens-spotlight escalas-spotlight"')
+    nav = re.search(r'<nav class="recent-cases-nav"[^>]*>(.*?)</nav>', source, re.S)
+    assert nav and tuple(re.findall(r'href="#([^"]+)"', nav[1])) == NEW_CASE_IDS, filename
+    evidence = {
+        "cleartrace": ("49.083" if language == "pt" else "49,083", "26", "CSV"),
+        "atlas-decision-lab": ("500", "77", "Monte Carlo", "NumPy"),
+        "niskier-ai-hub": ("16/21", "36", "20", "FastAPI", "SQLite"),
+        "comentamed": ("188", "14", "Gemini / Groq", "ENAMED"),
+        "aegis": ("93", "108", ">0</strong>", "SHA-256"),
+    }
+    limits = {
+        "cleartrace": ("não executa pagamentos", "navegador real") if language == "pt" else ("does not execute payments", "real-browser"),
+        "atlas-decision-lab": ("não são validação preditiva", "sem demonstração pública") if language == "pt" else ("not predictive validation", "no public demo"),
+        "niskier-ai-hub": ("não qualidade", "sem endpoints divulgados") if language == "pt" else ("not model quality", "no endpoints disclosed"),
+        "comentamed": ("não afiliado ao ENAMED", "não substitui parecer médico", "sem link de acesso ou venda") if language == "pt" else ("not affiliated with ENAMED", "does not replace medical judgment", "no access or sales link"),
+        "aegis": ("nunca executado no Windows", "sem assinatura digital", "nenhum executável") if language == "pt" else ("never executed on Windows", "unsigned", "no executable"),
+    }
+    for case_id in NEW_CASE_IDS:
+        case_marker = f'{marker}{case_id}-spotlight" id="{case_id}"'
+        assert source.count(case_marker) == 1, case_id
+        position = source.index(case_marker)
+        assert start < position < end, f"GoRelay must remain the lead showcase, followed by new cases: {case_id}"
+        case = source.split(case_marker, 1)[1].split("</section>", 1)[0]
+        assert case_id in page.ids and f'{case_id}-title' in page.ids, case_id
+        assert f'aria-labelledby="{case_id}-title"' in case, case_id
+        assert f'id="{case_id}-title"' in case, case_id
+        assert 'repolens-disclaimer' in case, case_id
+        assert not re.search(r'<(?:a|img|iframe|script|form|video|button)\b', case, re.I), f"No links, media or interactive controls in private-source case {case_id}"
+        assert "http://" not in case and "https://" not in case, f"No operational URLs in private-source case {case_id}"
+        for token in evidence[case_id]:
+            assert token in case, f"Missing evidence {token} in {case_id}: {filename}"
+        for token in limits[case_id]:
+            assert token.lower() in case.lower(), f"Missing qualification {token} in {case_id}: {filename}"
+    for forbidden in ("github.com/rodrigoniskier/atlas-decision-lab", "github.com/rodrigoniskier/cleartrace-fintech", "github.com/rodrigoniskier/aegis-windows-security", "github.com/rodrigoniskier/nisieraihub", "github.com/rodrigoniskier/simulamed"):
+        assert forbidden not in source.lower(), f"Private repository link must not be public: {forbidden}"
+
+
 def verify():
     projects = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
     gallery = gallery_registry()
@@ -173,6 +219,7 @@ def verify():
         assert "exactly-once" in gorelay and ("Não há alegação" if language == "pt" else "no exactly-once") in gorelay.replace("There is no", "there is no"), \
             f"GoRelay must disclaim exactly-once delivery in {filename}"
         verify_ats(source, filename)
+        verify_recent_cases(source, page, language, filename)
         # AulaPulse is a live, separate spotlight; the GitHub source repo is private.
         assert "aulapulse" in page.ids, f"Missing AulaPulse showcase in {filename}"
         aula_marker = '<section class="repolens-spotlight aulapulse-spotlight" id="aulapulse"'
@@ -243,7 +290,7 @@ def verify():
         assert 'mailto:niskier.rodrigo@gmail.com' in source, filename
         assert 'og:image' in source and 'rel="canonical"' in source, filename
     verify_site_files()
-    print("Five bilingual gallery cases plus GoRelay, Escalas, AulaPulse AI and RepoLens AI spotlights, twelve gallery WebP screenshots plus the GoRelay capture, ATS checks, site files, metadata, contact and links verified.")
+    print("Five bilingual gallery cases plus nine text-first bilingual spotlights, twelve gallery WebP screenshots plus the GoRelay capture, ATS checks, site files, metadata, contact and links verified.")
 
 
 if __name__ == "__main__":

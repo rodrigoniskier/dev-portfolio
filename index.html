@@ -155,6 +155,131 @@
         </div>
         <figure class="gorelay-shot"><img src="screens/gorelay-dashboard.webp" alt="Painel local do GoRelay: eventos entregues, tentativas e laboratório de falhas (dados sintéticos)" width="1363" height="975" loading="lazy" decoding="async"><figcaption>Painel local do GoRelay · dados sintéticos · cenários 200, 429, 503 e timeout</figcaption></figure>
       </section>
+      <div class="recent-cases-intro" aria-labelledby="recent-cases-title">
+        <div><span class="eyebrow">CASES DE ENGENHARIA · DEZEMBRO 2026</span><h3 id="recent-cases-title">Novos projetos, documentados com limites claros.</h3>
+          <p>Resumos técnicos com texto e diagramas, sem capturas de sistemas operacionais privados. Cada case descreve o trabalho documentado e o alcance declarado dos testes.</p></div>
+        <nav class="recent-cases-nav" aria-label="Novos cases"><a href="#cleartrace">ClearTrace</a><a href="#atlas-decision-lab">ATLAS Decision Lab</a><a href="#niskier-ai-hub">Niskier AI Hub</a><a href="#comentamed">ComentaMed (SimulaMed)</a><a href="#aegis">AEGIS</a></nav>
+      </div>
+      <section class="repolens-spotlight new-case cleartrace-spotlight" id="cleartrace" aria-labelledby="cleartrace-title">
+        <div class="repolens-copy">
+          <div class="repolens-topline"><span>PROJETO PESSOAL · FINTECH / DADOS</span><span>v1.0 · 2026</span></div>
+          <h3 id="cleartrace-title">ClearTrace <em>FinTech.</em></h3>
+          <p class="repolens-subtitle">Conciliação financeira e rastreabilidade de pagamentos internacionais.</p>
+          <p>Laboratório offline para conciliar ordens, documentos e movimentos financeiros. A importação CSV preserva a procedência; valores monetários são tratados em unidades mínimas inteiras, com razões exatas e arredondamento explícito. A análise registra divergências e exporta evidências para revisão.</p>
+          <div class="repolens-numbers" aria-label="Números de validação documentados">
+            <div><strong>10.000</strong><span>ordens sintéticas no conjunto de validação</span></div>
+            <div><strong>49.083</strong><span>linhas sintéticas</span></div>
+            <div><strong>26</strong><span>testes automatizados do projeto</span></div>
+          </div>
+        </div>
+        <div class="repolens-technical">
+          <p class="repolens-diagram-title">PIPELINE DE CONCILIAÇÃO E AUDITORIA</p>
+          <ol class="repolens-flow">
+            <li><span>01</span><div><strong>Importação CSV</strong><small>Mapeamento de colunas, limites e normalização de entradas</small></div></li>
+            <li><span>02</span><div><strong>Motor de conciliação</strong><small>Correspondência de documentos e cálculos monetários determinísticos</small></div></li>
+            <li><span>03</span><div><strong>Análise de divergências</strong><small>Alertas explicáveis, revisão manual e simulação de cenários</small></div></li>
+            <li><span>04</span><div><strong>Audit Pack</strong><small>Exportação de relatório, planilhas e projeto JSON em ZIP local</small></div></li>
+          </ol>
+          <div class="repolens-tags"><span>JavaScript</span><span>Node.js</span><span>CSV / JSON</span><span>Aritmética inteira</span><span>Automated tests</span><span>Processamento offline</span></div>
+          <p class="repolens-disclaimer"><strong>Escopo e limites:</strong> Validação em Node com dados sintéticos; testes de interface simulam DOM e eventos. Faltam validação ponta a ponta em navegador real, avaliação em empresas e revisão independente. Não executa pagamentos nem certifica conformidade. Código e operação privados; sem demonstração pública.</p>
+        </div>
+      </section>
+      <section class="repolens-spotlight new-case atlas-decision-lab-spotlight" id="atlas-decision-lab" aria-labelledby="atlas-decision-lab-title">
+        <div class="repolens-copy">
+          <div class="repolens-topline"><span>PROJETO PESSOAL · ANALYTICS / DECISÕES</span><span>v1.1 · 2026</span></div>
+          <h3 id="atlas-decision-lab-title">ATLAS <em>Decision Lab.</em></h3>
+          <p class="repolens-subtitle">Comparar alternativas quando critérios, riscos e cenários mudam.</p>
+          <p>Aplicação portátil bilíngue, em um único HTML, para modelar decisões multicritério, combinar estimativas e probabilidades e observar mudanças de liderança. O motor explicita hipóteses e permite exportar e restaurar projetos.</p>
+          <div class="repolens-numbers" aria-label="Números de validação documentados">
+            <div><strong>20</strong><span>testes do motor e ferramentas aprovados</span></div>
+            <div><strong>500</strong><span>projetos aleatórios confrontados com força bruta</span></div>
+            <div><strong>77</strong><span>combinações responsivas verificadas</span></div>
+          </div>
+        </div>
+        <div class="repolens-technical">
+          <p class="repolens-diagram-title">MOTOR DE ANÁLISE DE DECISÕES</p>
+          <ol class="repolens-flow">
+            <li><span>01</span><div><strong>Modelagem</strong><small>Alternativas, critérios, pesos, restrições e cenários</small></div></li>
+            <li><span>02</span><div><strong>Simulação de Monte Carlo</strong><small>Estimativas, incerteza e probabilidades condicionais</small></div></li>
+            <li><span>03</span><div><strong>Sensibilidade</strong><small>Variação de pesos, risco, valor da informação e limites</small></div></li>
+            <li><span>04</span><div><strong>Relatório local</strong><small>Exportação JSON, relatório HTML e recuperação de versões</small></div></li>
+          </ol>
+          <div class="repolens-tags"><span>JavaScript</span><span>Node.js</span><span>Python / NumPy</span><span>Monte Carlo</span><span>Playwright</span><span>Apps offline</span></div>
+          <p class="repolens-disclaimer"><strong>Escopo e limites:</strong> Cinco casos sintéticos confrontados com uma implementação de referência em Python/NumPy. O ensaio offline em Chromium e os testes responsivos não são validação preditiva, piloto com usuários ou certificação de acessibilidade. As decisões dependem das hipóteses. Código privado; sem demonstração pública.</p>
+        </div>
+      </section>
+      <section class="repolens-spotlight new-case niskier-ai-hub-spotlight" id="niskier-ai-hub" aria-labelledby="niskier-ai-hub-title">
+        <div class="repolens-copy">
+          <div class="repolens-topline"><span>PROJETO PESSOAL · GENERATIVE AI / INTEGRAÇÕES</span><span>Laboratório privado · 2026</span></div>
+          <h3 id="niskier-ai-hub-title">Niskier <em>AI Hub.</em></h3>
+          <p class="repolens-subtitle">Orquestrar alternativas de IA com limites, tratamento de falhas e rastreabilidade.</p>
+          <p>Central experimental de pesquisa e geração. A edição local usa FastAPI, SQLite e motores de inferência em CPU; a edição web privada usa Apps Script e Cloudflare Workers, com tarefas, comparação de respostas e leitura de documentos. As duas edições têm armazenamento e capacidades distintos.</p>
+          <div class="repolens-numbers" aria-label="Números de validação documentados">
+            <div><strong>16/21</strong><span>rotas com resposta no ensaio de integração remoto</span></div>
+            <div><strong>36</strong><span>testes Python registrados</span></div>
+            <div><strong>20</strong><span>testes Node registrados</span></div>
+          </div>
+        </div>
+        <div class="repolens-technical">
+          <p class="repolens-diagram-title">ORQUESTRAÇÃO E FLUXO DE RESPOSTAS</p>
+          <ol class="repolens-flow">
+            <li><span>01</span><div><strong>Entrada e escopo</strong><small>Perfil de tarefa, extração de texto e limites por projeto</small></div></li>
+            <li><span>02</span><div><strong>Roteamento</strong><small>Adaptação a diferentes provedores, pausa e tratamento de erros</small></div></li>
+            <li><span>03</span><div><strong>Comparação e trilha</strong><small>Respostas independentes, estado e medições internas de consumo</small></div></li>
+            <li><span>04</span><div><strong>Pesquisa bibliográfica</strong><small>Consulta a PubMed, Europe PMC e Crossref, com conferência humana</small></div></li>
+          </ol>
+          <div class="repolens-tags"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>Apps Script</span><span>Cloudflare Workers</span><span>LLM APIs</span><span>Orquestração</span><span>Quotas</span></div>
+          <p class="repolens-disclaimer"><strong>Escopo e limites:</strong> Os ensaios de rotas confirmam transporte, não qualidade ou ranking de modelos. O painel não comprova faturamento em tempo real, não oferece agentes contínuos e não foi homologado para uso clínico. Conteúdo público somente na edição web; código e operação privados, sem endpoints divulgados.</p>
+        </div>
+      </section>
+      <section class="repolens-spotlight new-case comentamed-spotlight" id="comentamed" aria-labelledby="comentamed-title">
+        <div class="repolens-copy">
+          <div class="repolens-topline"><span>PROJETO PESSOAL · EDTECH / EDUCAÇÃO MÉDICA</span><span>Piloto educacional · 2026</span></div>
+          <h3 id="comentamed-title">ComentaMed <em>(SimulaMed).</em></h3>
+          <p class="repolens-subtitle">Da prática com questões à revisão estruturada, com limites explícitos da IA.</p>
+          <p>Plataforma educacional de estudo formativo com banco de questões e geração assistida. O backend organiza solicitações em fila, aplica cotas, revisa saídas com fontes curadas e usa um banco identificado quando o fluxo de geração não se completa. Respostas recebem feedback e há opção de revisão de itens.</p>
+          <div class="repolens-numbers" aria-label="Números de validação documentados">
+            <div><strong>188</strong><span>itens de provas oficiais 2025/2026 no banco documentado</span></div>
+            <div><strong>2</strong><span>provedores integrados na arquitetura</span></div>
+            <div><strong>14</strong><span>scripts de teste locais no pacote do projeto</span></div>
+          </div>
+        </div>
+        <div class="repolens-technical">
+          <p class="repolens-diagram-title">GERAÇÃO E REVISÃO COM CONTROLE DE FLUXO</p>
+          <ol class="repolens-flow">
+            <li><span>01</span><div><strong>Pedido de prática</strong><small>Seleção de tema e nível, perfil pseudônimo e consentimento</small></div></li>
+            <li><span>02</span><div><strong>Fila persistente</strong><small>Reservas atômicas, cotas, leases e processamento controlado</small></div></li>
+            <li><span>03</span><div><strong>Revisão + fallback</strong><small>Catálogo de fontes, revisão automática, banco identificado e suspensão de itens</small></div></li>
+            <li><span>04</span><div><strong>Feedback e auditoria</strong><small>Correção no servidor, feedback, exportação local e revisão docente</small></div></li>
+          </ol>
+          <div class="repolens-tags"><span>JavaScript ESM</span><span>Workers</span><span>SQLite / D1</span><span>SQL migrations</span><span>Gemini / Groq</span><span>Testes com mocks</span><span>EdTech</span></div>
+          <p class="repolens-disclaimer"><strong>Escopo e limites:</strong> Projeto independente, não afiliado ao ENAMED. Testes técnicos locais usam provedores simulados. O conteúdo pode conter erros; exige avaliação humana, não substitui parecer médico e não valida aprendizagem, equivalência psicométrica ou conformidade jurídica. Os direitos e a privacidade permanecem em revisão. Código e ambiente operacionais privados para este case; sem link de acesso ou venda.</p>
+        </div>
+      </section>
+      <section class="repolens-spotlight new-case aegis-spotlight" id="aegis" aria-labelledby="aegis-title">
+        <div class="repolens-copy">
+          <div class="repolens-topline"><span>PROTÓTIPO DE ENGENHARIA · SEGURANÇA DEFENSIVA</span><span>v0.3.0 · Candidato bloqueado</span></div>
+          <h3 id="aegis-title">AEGIS <em>Windows Security.</em></h3>
+          <p class="repolens-subtitle">Inspeção defensiva local e evidências de integridade de arquivos.</p>
+          <p>Protótipo em C para Windows x64, compilado em Linux, voltado à leitura de indicadores fornecidos pelo sistema, comparação de inventários de pastas e emissão de relatórios. A primeira tela é simulada. O design não exige serviço, driver ou telemetria.</p>
+          <div class="repolens-numbers" aria-label="Números de validação documentados">
+            <div><strong>93</strong><span>asserções de núcleo, com dados sintéticos</span></div>
+            <div><strong>108</strong><span>ensaios da bancada de reauditoria aprovados</span></div>
+            <div><strong>0</strong><span>execuções em Windows</span></div>
+          </div>
+        </div>
+        <div class="repolens-technical">
+          <p class="repolens-diagram-title">ESCOPOS DE INSPEÇÃO DO CANDIDATO</p>
+          <ol class="repolens-flow">
+            <li><span>01</span><div><strong>Indicadores locais</strong><small>Leitura projetada de informações de proteção fornecidas pelo Windows</small></div></li>
+            <li><span>02</span><div><strong>Inventário de integridade</strong><small>Comparação de arquivos por SHA-256 e indicação de cobertura parcial</small></div></li>
+            <li><span>03</span><div><strong>Análise e evidência</strong><small>Identificar alterações para investigação humana, sem alegação de detecção garantida</small></div></li>
+            <li><span>04</span><div><strong>Relatório local</strong><small>Registro de recomendações e lacunas, sem execução de ações externas</small></div></li>
+          </ol>
+          <div class="repolens-tags"><span>C</span><span>Windows API</span><span>WMI / WSC</span><span>SHA-256</span><span>Build cruzado</span><span>ASan / UBSan</span><span>Testes simulados</span></div>
+          <p class="repolens-disclaimer"><strong>Escopo e limites:</strong> Nunca executado no Windows; sem assinatura digital. A reauditoria pós-correção foi do mesmo auditor, não independente. Testes usam substitutos em Linux; builds repetíveis e análise estática não liberam uso. Não é antivírus, não promete proteção e não deve ser usado em computador pessoal ou em produção. Código privado; nenhum executável ou demonstração é oferecido.</p>
+        </div>
+      </section>
       <section class="repolens-spotlight escalas-spotlight" id="escalas-medicina" aria-labelledby="escalas-medicina-title">
         <div class="repolens-copy">
           <div class="repolens-topline"><span>PROJETO APLICADO · EDTECH / EDUCAÇÃO MÉDICA</span><span>Web app publicado · 2026</span></div>
